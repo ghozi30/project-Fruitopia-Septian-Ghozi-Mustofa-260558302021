@@ -2,6 +2,29 @@
 
 declare(strict_types=1);
 
+$vercelDefaults = [
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => 'false',
+    'LOG_CHANNEL' => 'stderr',
+    'CACHE_STORE' => 'array',
+    'SESSION_DRIVER' => 'cookie',
+    'QUEUE_CONNECTION' => 'sync',
+    'APP_CONFIG_CACHE' => '/tmp/config.php',
+    'APP_EVENTS_CACHE' => '/tmp/events.php',
+    'APP_PACKAGES_CACHE' => '/tmp/packages.php',
+    'APP_ROUTES_CACHE' => '/tmp/routes.php',
+    'APP_SERVICES_CACHE' => '/tmp/services.php',
+    'VIEW_COMPILED_PATH' => '/tmp/views',
+];
+
+foreach ($vercelDefaults as $key => $value) {
+    if (getenv($key) === false && ! isset($_ENV[$key]) && ! isset($_SERVER[$key])) {
+        putenv("{$key}={$value}");
+        $_ENV[$key] = $value;
+        $_SERVER[$key] = $value;
+    }
+}
+
 // Ensure writable view compilation directory exists on Vercel's read-only filesystem.
 $compiledViewsPath = getenv('VIEW_COMPILED_PATH') ?: '/tmp/views';
 

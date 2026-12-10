@@ -225,50 +225,36 @@ class ProductCatalog extends Component
             ->join('products', 'products.id', '=', 'order_items.product_id')
             ->where('orders.status', Order::STATUS_SELESAI)
             ->where('products.is_active', true)
-            ->groupBy('products.id', 'products.name')
-            ->select('products.id', DB::raw('COALESCE(SUM(order_items.quantity), 0) as total_sold'))
+            ->groupBy('products.id', 'products.name', 'products.slug', 'products.price', 'products.image')
+            ->select(
+                'products.id',
+                'products.name',
+                'products.slug',
+                'products.price',
+                'products.image',
+                DB::raw('COALESCE(SUM(order_items.quantity), 0) as total_sold'),
+            )
             ->orderByDesc('total_sold')
             ->orderBy('products.name')
             ->limit(3)
             ->get();
 
-        $rankedEntries = [];
-        $selectedIds = [];
+        $slides = [];
 
         foreach ($topRows as $row) {
-            $productId = (int) $row->id;
             $totalSold = (int) $row->total_sold;
 
             if ($totalSold <= 0) {
                 continue;
             }
 
-            $selectedIds[] = $productId;
-            $rankedEntries[] = [
-                'id' => $productId,
-                'total_sold' => $totalSold,
-                'is_monthly' => false,
-            ];
-        }
-
-        if ($selectedIds === []) {
-            return [];
-        }
-
-        $productsById = Product::query()
-            ->active()
-            ->whereIn('id', $selectedIds)
-            ->get()
-            ->keyBy('id');
-
-        $slides = [];
-
-        foreach ($rankedEntries as $entry) {
-            $product = $productsById->get($entry['id']);
-
-            if ($product === null) {
-                continue;
-            }
+            $product = new Product([
+                'name' => $row->name,
+                'slug' => $row->slug,
+                'price' => $row->price,
+                'image' => $row->image,
+            ]);
+            $product->id = (int) $row->id;
 
             $slides[] = [
                 'id' => $product->id,
@@ -278,8 +264,8 @@ class ProductCatalog extends Component
                 'formatted_price' => $product->formattedPrice,
                 'image_url' => $product->imageUrl ?? asset('storage/products/default-fruit.jpg'),
                 'webp_url' => $product->webpUrl,
-                'total_sold' => $entry['total_sold'],
-                'is_monthly' => $entry['is_monthly'],
+                'total_sold' => $totalSold,
+                'is_monthly' => false,
             ];
         }
 

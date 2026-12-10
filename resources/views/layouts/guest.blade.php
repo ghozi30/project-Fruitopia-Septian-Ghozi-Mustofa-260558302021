@@ -41,7 +41,7 @@
         <main class="h-[100dvh] w-full flex flex-col justify-center items-center px-4 py-3 sm:px-6 sm:py-4 bg-[#FAF6F0] overflow-y-auto lg:overflow-hidden">
             <!-- Minimal Brand Header -->
             <div class="mb-3 sm:mb-4 text-center shrink-0">
-                <a href="{{ route('home') }}" wire:navigate class="inline-flex items-center gap-2 group">
+                <a href="{{ route('home') }}" wire:navigate.hover class="inline-flex items-center gap-2 group">
                     <x-application-logo alt="Logo Fruitopia" class="w-7 h-7" />
                     <span class="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight text-[#1A362D]">
                         Fruitopia
@@ -56,7 +56,7 @@
 
             <!-- Compact Bottom Navigation -->
             <div class="mt-3 sm:mt-4 text-center shrink-0">
-                <a href="{{ route('home') }}" wire:navigate class="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C6660] hover:text-[#1A362D] transition">
+                <a href="{{ route('home') }}" wire:navigate.hover class="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C6660] hover:text-[#1A362D] transition">
                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                     </svg>

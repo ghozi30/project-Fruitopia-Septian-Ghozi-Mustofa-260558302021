@@ -59,7 +59,7 @@ new class extends Component
         <div class="flex h-16 sm:h-[70px] items-center justify-between gap-3 sm:gap-5">
             <!-- Left: Brand Logo -->
             <div class="flex items-center shrink-0">
-                <a href="{{ route('home') }}" wire:navigate class="flex items-center gap-2.5 group shrink-0">
+                <a href="{{ route('home') }}" wire:navigate.hover class="flex items-center gap-2.5 group shrink-0">
                     <x-application-logo alt="Logo Fruitopia" class="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105" />
                     <span class="font-display text-2xl sm:text-[1.7rem] font-normal tracking-tight text-[#1A362D]">
                         Fruitopia
@@ -192,7 +192,7 @@ new class extends Component
 
                                 <a
                                     href="{{ route('profile') }}"
-                                    wire:navigate
+                                    wire:navigate.hover
                                     x-on:click="userMenuOpen = false"
                                     class="flex items-center gap-2.5 px-4 py-2 text-sm transition {{ request()->routeIs('profile') ? 'bg-[#E6EFE9]/70 font-semibold text-[#1A362D]' : 'text-[#1A362D] hover:bg-[#FAF7F2]' }}"
                                 >
@@ -205,7 +205,7 @@ new class extends Component
                                 @if (auth()->user()->isAdmin())
                                     <a
                                         href="{{ route('admin.dashboard') }}"
-                                        wire:navigate
+                                        wire:navigate.hover
                                         x-on:click="userMenuOpen = false"
                                         class="flex items-center gap-2.5 px-4 py-2 text-sm transition {{ request()->routeIs('admin.dashboard') ? 'bg-[#E6EFE9]/70 font-semibold text-[#1A362D]' : 'text-[#1A362D] hover:bg-[#FAF7F2]' }}"
                                     >

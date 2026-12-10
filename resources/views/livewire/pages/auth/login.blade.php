@@ -58,7 +58,7 @@ new #[Layout('layouts.guest')] class extends Component
             <div class="flex items-center justify-between">
                 <x-input-label for="password" :value="__('Password')" />
                 @if (Route::has('password.request'))
-                    <a class="text-xs font-medium text-[#C0451B] hover:text-[#1A362D] hover:underline rounded focus:outline-none focus:ring-2 focus:ring-[#1A362D]" href="{{ route('password.request') }}" wire:navigate>
+                    <a class="text-xs font-medium text-[#C0451B] hover:text-[#1A362D] hover:underline rounded focus:outline-none focus:ring-2 focus:ring-[#1A362D]" href="{{ route('password.request') }}" wire:navigate.hover>
                         Lupa password?
                     </a>
                 @endif
@@ -92,7 +92,7 @@ new #[Layout('layouts.guest')] class extends Component
     {{-- Compact Register Footer --}}
     <div class="mt-4 pt-4 border-t border-[#E6DFD3] text-center text-xs sm:text-sm text-[#5C6660]">
         Pembeli baru?
-        <a href="{{ route('register') }}" wire:navigate class="font-medium text-[#1A362D] hover:text-[#C0451B] hover:underline ml-1">
+        <a href="{{ route('register') }}" wire:navigate.hover class="font-medium text-[#1A362D] hover:text-[#C0451B] hover:underline ml-1">
             Buat akun gratis
         </a>
     </div>

@@ -308,7 +308,7 @@
                             </p>
                             <a
                                 href="{{ route('admin.orders') }}"
-                                wire:navigate
+                                wire:navigate.hover
                                 class="mt-4 inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 transition"
                             >
                                 <span>Periksa Pesanan Masuk</span>

@@ -244,7 +244,7 @@
 
                     <a
                         href="{{ route('home') }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="text-sm md:text-base font-medium text-[#1A362D] hover:text-[#C0451B] inline-flex items-center gap-1 transition"
                     >
                         <span>Lihat Semua</span>
@@ -259,7 +259,7 @@
                         <a
                             wire:key="related-product-{{ $related->id }}"
                             href="{{ route('products.show', $related->slug) }}"
-                            wire:navigate
+                            wire:navigate.hover
                             class="group flex flex-col overflow-hidden rounded-xl bg-white border border-[#E6E1D6] hover:border-[#1A362D]/40 transition-colors"
                         >
                             <div class="aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5]">

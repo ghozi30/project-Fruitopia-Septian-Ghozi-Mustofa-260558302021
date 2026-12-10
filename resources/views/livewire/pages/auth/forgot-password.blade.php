@@ -69,7 +69,7 @@ new #[Layout('layouts.guest')] class extends Component
         </x-primary-button>
 
         <div class="text-center pt-2">
-            <a href="{{ route('login') }}" wire:navigate class="text-xs font-medium text-[#5C6660] hover:text-[#1A362D] hover:underline">
+            <a href="{{ route('login') }}" wire:navigate.hover class="text-xs font-medium text-[#5C6660] hover:text-[#1A362D] hover:underline">
                 &larr; Kembali ke halaman Masuk
             </a>
         </div>

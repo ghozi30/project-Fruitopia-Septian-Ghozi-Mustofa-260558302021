@@ -104,6 +104,6 @@ new #[Layout('layouts.guest')] class extends Component
 
     <div class="mt-4 pt-4 border-t border-[#E6DFD3] text-center text-xs sm:text-sm text-[#5C6660]">
         Sudah punya akun?
-        <a href="{{ route('login') }}" wire:navigate class="font-medium text-[#1A362D] hover:text-[#C0451B] hover:underline ml-1">Masuk di sini</a>
+        <a href="{{ route('login') }}" wire:navigate.hover class="font-medium text-[#1A362D] hover:text-[#C0451B] hover:underline ml-1">Masuk di sini</a>
     </div>
 </div>

@@ -49,7 +49,7 @@ new class extends Component
     <div class="flex h-16 shrink-0 items-center justify-between px-5 border-b border-white/10">
         <a
             href="{{ route('admin.dashboard') }}"
-            wire:navigate
+            wire:navigate.hover
             class="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg"
         >
             <x-application-logo alt="Logo Fruitopia" class="h-8 w-8 shrink-0" />
@@ -94,7 +94,7 @@ new class extends Component
 
             <a
                 href="{{ route('admin.dashboard') }}"
-                wire:navigate
+                wire:navigate.hover
                 class="group relative flex min-h-[40px] items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors {{ $isDashboard ? 'bg-white/12 text-white font-semibold' : 'text-[#FAF7F2]/75 font-medium hover:bg-white/8 hover:text-white' }}"
             >
                 <div class="flex items-center gap-3">
@@ -117,7 +117,7 @@ new class extends Component
 
             <a
                 href="{{ route('admin.products') }}"
-                wire:navigate
+                wire:navigate.hover
                 class="group relative flex min-h-[40px] items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors {{ $isProducts ? 'bg-white/12 text-white font-semibold' : 'text-[#FAF7F2]/75 font-medium hover:bg-white/8 hover:text-white' }}"
             >
                 <div class="flex items-center gap-3">
@@ -139,7 +139,7 @@ new class extends Component
 
             <a
                 href="{{ route('admin.orders') }}"
-                wire:navigate
+                wire:navigate.hover
                 class="group relative flex min-h-[40px] items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors {{ $isOrders ? 'bg-white/12 text-white font-semibold' : 'text-[#FAF7F2]/75 font-medium hover:bg-white/8 hover:text-white' }}"
             >
                 <div class="flex items-center gap-3">
@@ -161,7 +161,7 @@ new class extends Component
 
             <a
                 href="{{ route('admin.users') }}"
-                wire:navigate
+                wire:navigate.hover
                 class="group relative flex min-h-[40px] items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors {{ $isUsers ? 'bg-white/12 text-white font-semibold' : 'text-[#FAF7F2]/75 font-medium hover:bg-white/8 hover:text-white' }}"
             >
                 <div class="flex items-center gap-3">
@@ -181,7 +181,7 @@ new class extends Component
 
             <a
                 href="{{ route('home') }}"
-                wire:navigate
+                wire:navigate.hover
                 class="group flex min-h-[40px] items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#FAF7F2]/75 hover:bg-white/8 hover:text-white transition-colors"
             >
                 <div class="flex items-center gap-3">
@@ -213,7 +213,7 @@ new class extends Component
             <div class="grid grid-cols-2 gap-2 text-[11px]">
                 <a
                     href="{{ route('admin.orders', ['status' => 'menunggu']) }}"
-                    wire:navigate
+                    wire:navigate.hover
                     class="rounded-md bg-white/8 hover:bg-white/14 px-2.5 py-2 transition-colors"
                 >
                     <span class="block text-[10px] text-[#FAF7F2]/65">Menunggu</span>
@@ -223,7 +223,7 @@ new class extends Component
                 </a>
                 <a
                     href="{{ route('admin.products', ['filter' => 'low']) }}"
-                    wire:navigate
+                    wire:navigate.hover
                     class="rounded-md bg-white/8 hover:bg-white/14 px-2.5 py-2 transition-colors"
                 >
                     <span class="block text-[10px] text-[#FAF7F2]/65">Stok Tipis</span>
@@ -240,7 +240,7 @@ new class extends Component
         @auth
             <a
                 href="{{ route('profile') }}"
-                wire:navigate
+                wire:navigate.hover
                 title="Kelola Profil Administrator"
                 class="flex items-center gap-3 rounded-lg bg-white/8 hover:bg-white/12 p-2.5 transition group"
             >

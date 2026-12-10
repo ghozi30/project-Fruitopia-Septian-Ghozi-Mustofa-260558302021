@@ -113,7 +113,7 @@
                             <!-- Storefront Link (visible at xl+ where header is roomy; lg already has sidebar link) -->
                             <a
                                 href="{{ route('home') }}"
-                                wire:navigate
+                                wire:navigate.hover
                                 title="Buka etalase toko pelanggan"
                                 class="hidden xl:inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#E6DFD5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#16382B] hover:border-[#16382B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16382B] transition-colors"
                             >
@@ -135,7 +135,7 @@
                             <!-- Admin Profile Control -->
                             <a
                                 href="{{ route('profile') }}"
-                                wire:navigate
+                                wire:navigate.hover
                                 title="Kelola profil akun administrator"
                                 aria-label="Profil {{ auth()->user()->name }}"
                                 class="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#E6DFD5] bg-white p-1 sm:px-2.5 sm:py-1 text-xs sm:text-sm font-medium text-[#16382B] hover:border-[#16382B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16382B] transition-colors"

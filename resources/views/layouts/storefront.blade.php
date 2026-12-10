@@ -98,7 +98,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                     <!-- Column 1: Brand Info (4 cols on lg+) -->
                     <div class="sm:col-span-2 lg:col-span-4 space-y-4">
-                        <a href="{{ route('home') }}" wire:navigate class="inline-flex items-center gap-2.5 group">
+                        <a href="{{ route('home') }}" wire:navigate.hover class="inline-flex items-center gap-2.5 group">
                             <x-application-logo alt="Logo Fruitopia" class="h-9 w-9 shrink-0" />
                             <span class="font-display text-3xl font-normal tracking-tight text-[#FAF8F5]">
                                 Fruitopia
@@ -121,47 +121,47 @@
                         </h3>
                         <ul class="space-y-0.5 text-sm text-[#FAF8F5]/90">
                             <li>
-                                <a href="{{ route('home') }}" wire:navigate class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
+                                <a href="{{ route('home') }}" wire:navigate.hover class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
                                     Katalog Buah
                                 </a>
                             </li>
                             @auth
                                 @if (auth()->user()->isBuyer())
                                     <li>
-                                        <a href="{{ route('wishlist.index') }}" wire:navigate class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
+                                        <a href="{{ route('wishlist.index') }}" wire:navigate.hover class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
                                             Wishlist
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('cart.index') }}" wire:navigate class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
+                                        <a href="{{ route('cart.index') }}" wire:navigate.hover class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
                                             Keranjang
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('orders.index') }}" wire:navigate class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
+                                        <a href="{{ route('orders.index') }}" wire:navigate.hover class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
                                             Riwayat Pesanan
                                         </a>
                                     </li>
                                 @else
                                     <li>
-                                        <a href="{{ route('admin.dashboard') }}" wire:navigate class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
+                                        <a href="{{ route('admin.dashboard') }}" wire:navigate.hover class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
                                             Dashboard Admin
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('admin.orders') }}" wire:navigate class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
+                                        <a href="{{ route('admin.orders') }}" wire:navigate.hover class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
                                             Kelola Pesanan
                                         </a>
                                     </li>
                                 @endif
                             @else
                                 <li>
-                                    <a href="{{ route('login') }}" wire:navigate class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
+                                    <a href="{{ route('login') }}" wire:navigate.hover class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
                                         Masuk
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('register') }}" wire:navigate class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
+                                    <a href="{{ route('register') }}" wire:navigate.hover class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors">
                                         Daftar Akun
                                     </a>
                                 </li>

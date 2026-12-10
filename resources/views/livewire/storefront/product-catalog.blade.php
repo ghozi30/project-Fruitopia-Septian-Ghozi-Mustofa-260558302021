@@ -157,7 +157,7 @@
                             <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5]">
                                 <a
                                     href="{{ route('products.show', $product->slug) }}"
-                                    wire:navigate
+                                    wire:navigate.hover
                                     aria-label="Lihat foto {{ $product->name }}"
                                     class="block h-full w-full"
                                 >
@@ -240,7 +240,7 @@
                                     <h3 class="font-display text-xl sm:text-[1.35rem] font-normal tracking-tight text-[#1A362D] leading-snug line-clamp-1">
                                         <a
                                             href="{{ route('products.show', $product->slug) }}"
-                                            wire:navigate
+                                            wire:navigate.hover
                                             class="inline-flex min-h-[36px] items-center hover:text-[#C0451B] transition-colors"
                                         >
                                             {{ $product->name }}
@@ -269,7 +269,7 @@
                                     <div>
                                         <a
                                             href="{{ route('products.show', $product->slug) }}"
-                                            wire:navigate
+                                            wire:navigate.hover
                                             class="inline-flex min-h-[36px] items-center text-[11px] font-medium text-[#5C6660] hover:text-[#1A362D] underline-offset-4 hover:underline transition"
                                         >
                                             Lihat Detail<span class="sr-only"> {{ $product->name }}</span>

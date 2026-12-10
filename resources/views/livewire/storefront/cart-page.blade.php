@@ -13,7 +13,7 @@
 
             <a
                 href="{{ route('home') }}"
-                wire:navigate
+                wire:navigate.hover
                 class="inline-flex items-center gap-2 self-start rounded-full border border-[#E6E1D6] bg-white px-4 py-2 text-xs font-medium text-[#1A362D] hover:border-[#1A362D] transition"
             >
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -45,14 +45,14 @@
                 <div class="mt-6 flex flex-wrap justify-center gap-3">
                     <a
                         href="{{ route('home') }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="inline-flex items-center gap-2 rounded-full bg-[#1A362D] px-6 py-2.5 text-sm font-medium text-[#FAF8F5] hover:bg-[#132922] transition"
                     >
                         <span>Lihat Katalog Buah</span>
                     </a>
                     <a
                         href="{{ route('orders.index') }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="inline-flex items-center gap-2 rounded-full border border-[#E6E1D6] bg-[#FAF8F5] px-5 py-2.5 text-sm font-medium text-[#1A362D] hover:border-[#1A362D] transition"
                     >
                         <span>Riwayat Pesanan</span>
@@ -79,7 +79,7 @@
                                 <!-- Product Thumbnail -->
                                 <a
                                     href="{{ $product ? route('products.show', $product->slug) : route('home') }}"
-                                    wire:navigate
+                                    wire:navigate.hover
                                     class="h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-[#E6E1D6] bg-[#FAF8F5] flex items-center justify-center"
                                 >
                                     @if ($product && $product->imageUrl)
@@ -96,7 +96,7 @@
                                             @if ($product && $product->is_active)
                                                 <a
                                                     href="{{ route('products.show', $product->slug) }}"
-                                                    wire:navigate
+                                                    wire:navigate.hover
                                                     class="font-display text-xl font-normal text-[#1A362D] hover:text-[#C0451B] transition"
                                                 >
                                                     {{ $product->name }}

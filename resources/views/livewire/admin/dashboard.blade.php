@@ -67,7 +67,7 @@
                 <div class="flex flex-wrap items-center gap-3 pt-1">
                     <a
                         href="{{ route('admin.orders') }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#C0451B] hover:bg-[#C94B20] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
                     >
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -83,7 +83,7 @@
 
                     <a
                         href="{{ route('admin.products') }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#D0E2D7] bg-white hover:border-[#16382B] px-5 py-2.5 text-xs sm:text-sm font-medium text-[#16382B] transition-colors"
                     >
                         <svg class="h-4 w-4 text-[#16382B] shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -158,7 +158,7 @@
                     <span class="text-[#55635C]">Semua status pesanan masuk hari ini</span>
                     <a
                         href="{{ route('admin.orders') }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="font-semibold text-[#16382B] hover:text-[#C0451B] underline-offset-4 hover:underline"
                     >
                         Riwayat
@@ -199,7 +199,7 @@
                     </span>
                     <a
                         href="{{ route('admin.orders', ['status' => 'menunggu']) }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="font-semibold {{ $pendingOrdersCount > 0 ? 'text-[#C0451B]' : 'text-[#16382B]' }} hover:underline underline-offset-4"
                     >
                         Buka
@@ -238,7 +238,7 @@
                     <span class="text-[#55635C] truncate">Ambang stok &le; {{ \App\Models\Product::LOW_STOCK_THRESHOLD }} buah</span>
                     <a
                         href="{{ route('admin.products', ['filter' => 'low']) }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="font-semibold {{ $lowStockCount > 0 ? 'text-[#C0451B]' : 'text-[#16382B]' }} hover:underline underline-offset-4 shrink-0"
                     >
                         Restok
@@ -282,7 +282,7 @@
 
                 <a
                     href="{{ route('admin.products') }}"
-                    wire:navigate
+                    wire:navigate.hover
                     class="inline-flex min-h-[38px] items-center gap-2 self-start sm:self-auto rounded-full bg-[#16382B] px-4 py-2 text-xs font-medium text-[#FAF7F2] hover:bg-[#10291F] transition-colors shrink-0"
                 >
                     <span>Kelola Stok Produk</span>
@@ -363,7 +363,7 @@
 
                                 <a
                                     href="{{ route('admin.products', ['q' => $lowProduct->name]) }}"
-                                    wire:navigate
+                                    wire:navigate.hover
                                     class="inline-flex min-h-[38px] items-center justify-center rounded-xl border border-[#B5DAC5] bg-[#FFFDF8] px-3.5 py-1.5 text-xs font-extrabold text-emerald-950 hover:bg-emerald-700 hover:text-white hover:border-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 transition-colors"
                                 >
                                     Tambah Stok

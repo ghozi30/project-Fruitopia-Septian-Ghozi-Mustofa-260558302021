@@ -9,7 +9,7 @@
         @if (auth()->user()->isBuyer())
             <a
                 href="{{ route('cart.index') }}"
-                wire:navigate
+                wire:navigate.hover
                 x-on:click="userMenuOpen = false"
                 class="flex items-center justify-between gap-2.5 px-4 py-2 text-sm transition {{ request()->routeIs('cart.*') ? 'bg-[#E6EFE9]/70 font-semibold text-[#1A362D]' : 'text-[#1A362D] hover:bg-[#FAF7F2]' }}"
             >

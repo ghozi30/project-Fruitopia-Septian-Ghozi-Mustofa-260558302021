@@ -257,7 +257,7 @@
                                     >
                                         <a
                                             href="{{ route('products.show', $slide['slug']) }}"
-                                            wire:navigate
+                                            wire:navigate.hover
                                             draggable="false"
                                             x-on:dragstart.prevent
                                             x-on:click="if (wasDragged) { $event.preventDefault(); wasDragged = false; }"
@@ -353,7 +353,7 @@
                                         <div class="min-w-0">
                                             <a
                                                 href="{{ route('products.show', $slide['slug']) }}"
-                                                wire:navigate
+                                                wire:navigate.hover
                                                 class="font-display block truncate text-2xl font-normal tracking-tight text-[#1A362D] hover:text-[#C0451B] transition-colors"
                                             >
                                                 #{{ $slide['rank'] }} {{ $slide['name'] }}
@@ -373,7 +373,7 @@
                                             </p>
                                             <a
                                                 href="{{ route('products.show', $slide['slug']) }}"
-                                                wire:navigate
+                                                wire:navigate.hover
                                                 class="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[#5C6660] hover:text-[#1A362D] transition-colors"
                                             >
                                                 <span>Detail</span>

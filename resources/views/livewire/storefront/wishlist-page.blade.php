@@ -17,14 +17,14 @@
             <div class="flex items-center gap-2.5">
                 <a
                     href="{{ route('cart.index') }}"
-                    wire:navigate
+                    wire:navigate.hover
                     class="inline-flex items-center gap-2 rounded-full border border-[#E6DFD3] bg-white px-4 py-2 text-xs font-medium text-[#1A362D] hover:border-[#1A362D] transition"
                 >
                     <span>Buka Keranjang</span>
                 </a>
                 <a
                     href="{{ route('home') }}"
-                    wire:navigate
+                    wire:navigate.hover
                     class="inline-flex items-center gap-2 rounded-full bg-[#1A362D] px-5 py-2 text-xs font-medium text-[#FAF6F0] hover:bg-[#132922] transition"
                 >
                     <span>Lihat Katalog</span>
@@ -54,7 +54,7 @@
                 <div class="mt-6">
                     <a
                         href="{{ route('home') }}"
-                        wire:navigate
+                        wire:navigate.hover
                         class="inline-flex items-center gap-2 rounded-full bg-[#1A362D] px-6 py-2.5 text-sm font-medium text-[#FAF6F0] hover:bg-[#132922] transition"
                     >
                         <span>Lihat Katalog Buah</span>
@@ -82,7 +82,7 @@
                             <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF6F0]">
                                 <a
                                     href="{{ route('products.show', $product->slug) }}"
-                                    wire:navigate
+                                    wire:navigate.hover
                                     class="block h-full w-full"
                                 >
                                     <div data-fruit-image-frame class="h-full w-full">
@@ -142,7 +142,7 @@
                                     <h2 class="font-display text-xl font-normal text-[#1A362D] leading-snug line-clamp-1">
                                         <a
                                             href="{{ route('products.show', $product->slug) }}"
-                                            wire:navigate
+                                            wire:navigate.hover
                                             class="hover:text-[#C0451B] transition-colors"
                                         >
                                             {{ $product->name }}

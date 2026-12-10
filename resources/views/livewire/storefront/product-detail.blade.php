@@ -5,7 +5,7 @@
             <div class="flex items-center gap-2 text-[#5C6660] min-w-0">
                 <a
                     href="{{ route('home') }}"
-                    wire:navigate
+                    wire:navigate.hover
                     class="inline-flex items-center gap-1.5 font-medium text-[#5C6660] hover:text-[#1A362D] transition"
                 >
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -23,7 +23,7 @@
 
             <a
                 href="{{ route('home') }}"
-                wire:navigate
+                wire:navigate.hover
                 class="hidden sm:inline-flex items-center gap-1.5 text-xs md:text-sm font-medium text-[#5C6660] hover:text-[#1A362D] border border-[#E6E1D6] bg-white hover:border-[#1A362D] px-4 py-1.5 rounded-full transition"
             >
                 <span>Lihat Buah Lainnya</span>

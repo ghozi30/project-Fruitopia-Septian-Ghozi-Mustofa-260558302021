@@ -87,7 +87,7 @@
         />
 
         <!-- Real-Time Product Grid Area -->
-        <div wire:poll.30s.visible class="space-y-6 min-h-[420px]">
+        <div id="hasil-etalase-buah" wire:poll.30s.visible class="space-y-6 min-h-[420px] scroll-mt-[128px] sm:scroll-mt-[84px]">
             <!-- Section Header -->
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2">
                 <div>

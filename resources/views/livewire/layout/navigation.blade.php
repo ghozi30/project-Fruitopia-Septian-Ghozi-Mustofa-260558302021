@@ -24,7 +24,7 @@ new class extends Component
         isHome: {{ request()->routeIs('home') ? 'true' : 'false' }},
         homeUrl: @js(route('home')),
         scrollToCatalog() {
-            const el = document.getElementById('etalase-katalog');
+            const el = document.getElementById('hasil-etalase-buah') || document.getElementById('etalase-katalog');
             if (! el) return;
             const rect = el.getBoundingClientRect();
             const offset = window.innerWidth < 640 ? 128 : 84;
@@ -47,12 +47,12 @@ new class extends Component
             }
             if (this.isHome) {
                 $dispatch('catalog-search-updated', { search: q });
-                document.getElementById('etalase-katalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                (document.getElementById('hasil-etalase-buah') || document.getElementById('etalase-katalog'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 return;
             }
             const target = q !== ''
-                ? `${this.homeUrl}?q=${encodeURIComponent(q)}#etalase-katalog`
-                : `${this.homeUrl}#etalase-katalog`;
+                ? `${this.homeUrl}?q=${encodeURIComponent(q)}#hasil-etalase-buah`
+                : `${this.homeUrl}#hasil-etalase-buah`;
             if (window.Livewire && typeof window.Livewire.navigate === 'function') {
                 window.Livewire.navigate(target);
             } else {

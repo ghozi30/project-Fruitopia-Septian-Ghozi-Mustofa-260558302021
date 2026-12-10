@@ -236,14 +236,12 @@ new class extends Component
                 @else
                     <a
                         href="{{ route('login') }}"
-                        wire:navigate
                         class="shrink-0 whitespace-nowrap rounded-lg border border-[#1A362D] bg-white px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-semibold text-[#1A362D] hover:bg-[#E6EFE9] transition"
                     >
                         Masuk
                     </a>
                     <a
                         href="{{ route('register') }}"
-                        wire:navigate
                         class="shrink-0 whitespace-nowrap rounded-lg bg-[#C0451B] px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-semibold text-white hover:bg-[#A63914] transition"
                     >
                         Daftar

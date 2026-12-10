@@ -114,7 +114,12 @@ class Product extends Model
      */
     public function hasStoredImageFile(): bool
     {
-        return filled($this->image) && Storage::disk('public')->exists($this->image);
+        if (! filled($this->image)) {
+            return false;
+        }
+
+        return Storage::disk('public')->exists($this->image)
+            || is_file(public_path('storage/'.$this->image));
     }
 
     /**
@@ -211,7 +216,10 @@ class Product extends Model
                 return null;
             }
 
-            return Storage::disk('public')->exists($webpPath)
+            $exists = Storage::disk('public')->exists($webpPath)
+                || is_file(public_path('storage/'.$webpPath));
+
+            return $exists
                 ? asset('storage/'.$webpPath)
                 : null;
         });

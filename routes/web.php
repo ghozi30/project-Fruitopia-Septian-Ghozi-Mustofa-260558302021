@@ -19,8 +19,8 @@ Route::get('/', ProductCatalog::class)->name('home');
 Route::get('products/{slug}', ProductDetail::class)->name('products.show');
 Route::redirect('checkout', 'cart')->name('checkout');
 
-// Fallback untuk menyajikan file media publik saat symlink public/storage tidak tersedia (mis. lingkungan serverless).
-Route::get('storage/{path}', function (string $path) {
+// Menyajikan foto produk hasil unggahan dari disk publik atau penyimpanan persisten database (serverless).
+Route::get('media/{path}', function (string $path) {
     $cleanPath = ltrim(str_replace('..', '', $path), '/');
     $disk = Storage::disk('public');
 
@@ -46,7 +46,7 @@ Route::get('storage/{path}', function (string $path) {
     }
 
     abort(404);
-})->where('path', '.*')->name('storage.fallback');
+})->where('path', '.*')->name('media.show');
 
 require __DIR__.'/auth.php';
 require __DIR__.'/user.php';

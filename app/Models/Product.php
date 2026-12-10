@@ -194,9 +194,17 @@ class Product extends Model
      */
     protected function imageUrl(): Attribute
     {
-        return Attribute::get(fn (): ?string => $this->hasStoredImageFile()
-            ? asset('storage/'.$this->image)
-            : null);
+        return Attribute::get(function (): ?string {
+            if (! $this->hasStoredImageFile()) {
+                return null;
+            }
+
+            if (str_starts_with((string) $this->image, 'products/upload-')) {
+                return route('media.show', ['path' => $this->image]);
+            }
+
+            return asset('storage/'.$this->image);
+        });
     }
 
     /**

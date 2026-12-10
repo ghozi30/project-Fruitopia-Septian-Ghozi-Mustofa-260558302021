@@ -31,10 +31,6 @@
             "dest": "/public/images/$1"
         },
         {
-            "src": "/storage/products/upload-(.*)",
-            "dest": "/api/index.php"
-        },
-        {
             "src": "/storage/(.*)",
             "dest": "/public/storage/$1"
         },

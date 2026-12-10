@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Drawer\Utils;
 use Livewire\Livewire;
@@ -27,6 +28,9 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->isProduction()) {
             URL::forceScheme('https');
         }
+
+        Vite::useStyleTagAttributes(['data-navigate-track' => true]);
+        Vite::useScriptTagAttributes(['data-navigate-track' => true]);
 
         Livewire::addPersistentMiddleware([
             RoleMiddleware::class,

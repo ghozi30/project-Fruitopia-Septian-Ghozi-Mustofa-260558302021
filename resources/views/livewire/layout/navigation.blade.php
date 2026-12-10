@@ -16,6 +16,7 @@ new class extends Component
     }
 }; ?>
 
+<div>
 <header
     x-data="{
         userMenuOpen: false,
@@ -29,9 +30,12 @@ new class extends Component
         },
         submitSearch() {
             const q = this.searchQuery.trim();
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
             if (this.isHome) {
                 $dispatch('catalog-search-updated', { search: q });
-                document.getElementById('etalase-katalog')?.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('etalase-katalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 return;
             }
             const target = q !== ''
@@ -52,7 +56,7 @@ new class extends Component
     }"
     x-on:keydown.escape.window="userMenuOpen = false"
     x-on:navbar-search-synced.window="searchQuery = ($event.detail && typeof $event.detail.search === 'string') ? $event.detail.search : ''"
-    class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD5]"
+    class="fixed top-0 inset-x-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD5]"
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Main Row (Tokopedia-style: Logo | Search | Compact Icons | Divider | Account) -->
@@ -288,3 +292,5 @@ new class extends Component
         </form>
     </div>
 </header>
+<div class="h-[116px] sm:h-[71px] shrink-0" aria-hidden="true"></div>
+</div>

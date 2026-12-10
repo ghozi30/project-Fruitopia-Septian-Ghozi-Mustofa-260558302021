@@ -6,7 +6,7 @@
     @include('livewire.storefront.partials.catalog-hero')
 
     <!-- Main Catalog Container -->
-    <div id="etalase-katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div id="etalase-katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 scroll-mt-[128px] sm:scroll-mt-[84px]">
         <!-- Editorial Quick Filter & Sort Bar (Search Input lives in Navbar) -->
         <div class="rounded-xl bg-white border border-[#E6DFD3] p-4 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
             <!-- Category Strip -->
@@ -87,7 +87,7 @@
         />
 
         <!-- Real-Time Product Grid Area -->
-        <div wire:poll.30s.visible class="space-y-6">
+        <div wire:poll.30s.visible class="space-y-6 min-h-[420px]">
             <!-- Section Header -->
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2">
                 <div>

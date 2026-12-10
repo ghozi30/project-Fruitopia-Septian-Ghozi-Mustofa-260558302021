@@ -1,0 +1,433 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        background-color: #faf7f2;
+        color: #16382b;
+        scroll-behavior: smooth;
+    }
+
+    ::selection {
+        background-color: #16382b;
+        color: #faf7f2;
+    }
+
+    input,
+    textarea,
+    select {
+        caret-color: #16382b;
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+        letter-spacing: -0.02em;
+    }
+    .animate-float {
+        animation: fruit-float 6s ease-in-out infinite;
+    }
+
+    .animate-float-slow {
+        animation: fruit-float 9s ease-in-out infinite;
+    }
+
+    .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+
+    .scrollbar-sidebar {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(250, 247, 242, 0.28) transparent;
+    }
+
+    .scrollbar-sidebar::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+        background: transparent;
+    }
+
+    .scrollbar-sidebar::-webkit-scrollbar-track,
+    .scrollbar-sidebar::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    .scrollbar-sidebar::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    .scrollbar-sidebar::-webkit-scrollbar-thumb {
+        background-color: rgba(250, 247, 242, 0.28);
+        border-radius: 9999px;
+    }
+
+    .scrollbar-sidebar::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(250, 247, 242, 0.45);
+    }
+
+    @media (min-width: 1024px) {
+        .scrollbar-sidebar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scrollbar-sidebar::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .animate-slide-in-right {
+        animation: fruit-slide-in-right 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        will-change: transform;
+    }
+
+    .animate-slide-out-right {
+        animation: fruit-slide-out-right 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        will-change: transform;
+    }
+
+    .animate-slide-in-left {
+        animation: fruit-slide-in-left 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        will-change: transform;
+    }
+
+    .animate-slide-out-left {
+        animation: fruit-slide-out-left 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-float,
+        .animate-float-slow,
+        .animate-slide-in-right,
+        .animate-slide-out-right,
+        .animate-slide-in-left,
+        .animate-slide-out-left {
+            animation: none;
+        }
+    }
+}
+
+@keyframes fruit-slide-in-right {
+    from {
+        transform: translate3d(var(--slide-from, -100%), 0, 0);
+    }
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fruit-slide-out-right {
+    from {
+        transform: translate3d(var(--slide-drag, 0px), 0, 0);
+    }
+    to {
+        transform: translate3d(100%, 0, 0);
+    }
+}
+
+@keyframes fruit-slide-in-left {
+    from {
+        transform: translate3d(var(--slide-from, 100%), 0, 0);
+    }
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fruit-slide-out-left {
+    from {
+        transform: translate3d(var(--slide-drag, 0px), 0, 0);
+    }
+    to {
+        transform: translate3d(-100%, 0, 0);
+    }
+}
+
+@keyframes fruit-float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(6deg);
+    }
+}
+
+/* Fruitopia Intro Preloader (Splash Screen) */
+html.fs-splash-seen #fruitopia-splash {
+    display: none !important;
+}
+
+#fruitopia-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #16382b;
+    color: #faf7f2;
+    cursor: pointer;
+    overscroll-behavior: contain;
+    touch-action: none;
+    transition: transform 450ms cubic-bezier(0.76, 0, 0.24, 1);
+    animation: fs-failsafe 350ms ease 3s forwards;
+}
+
+#fruitopia-splash.is-leaving {
+    transform: translateY(-100%);
+}
+
+#fruitopia-splash.is-leaving .fs-stage {
+    transform: translateY(-36px);
+    opacity: 0;
+    transition: transform 350ms cubic-bezier(0.76, 0, 0.24, 1), opacity 220ms ease;
+}
+
+#fruitopia-splash::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 100%;
+    height: 10vh;
+    background: #16382b;
+    border-radius: 0 0 50% 50%;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 450ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+#fruitopia-splash.is-leaving::after {
+    transform: scaleY(1);
+}
+
+.fs-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 1.5rem;
+}
+
+.fs-logo {
+    width: 92px;
+    height: 92px;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.25));
+}
+
+@media (min-width: 640px) {
+    .fs-logo {
+        width: 108px;
+        height: 108px;
+    }
+}
+
+.fs-tile {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fs-tile-in 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.fs-logo .fs-body {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: fs-drop 380ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.fs-logo .fs-stem,
+.fs-logo .fs-shine {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: fs-draw 240ms ease-out forwards;
+}
+
+.fs-logo .fs-stem {
+    animation-delay: 300ms;
+}
+
+.fs-logo .fs-shine {
+    animation-delay: 420ms;
+}
+
+.fs-logo .fs-leaf {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: fs-leaf 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 380ms both;
+}
+
+.fs-wordmark {
+    display: flex;
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+}
+
+@media (min-width: 640px) {
+    .fs-wordmark {
+        font-size: 2.5rem;
+    }
+}
+
+.fs-wordmark span {
+    display: inline-block;
+    animation: fs-rise 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(320ms + var(--i) * 28ms);
+}
+
+.fs-wordmark .fs-accent {
+    color: #e05a2b;
+}
+
+.fs-tagline {
+    margin-top: -0.45rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: rgba(250, 248, 245, 0.78);
+    animation: fs-fade 300ms ease 460ms both;
+}
+
+.fs-progress {
+    width: 140px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(236, 253, 245, 0.15);
+    overflow: hidden;
+    animation: fs-fade 250ms ease 150ms both;
+}
+
+.fs-progress-bar {
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: #fbbf24;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fs-skip {
+    position: absolute;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(209, 250, 229, 0.7);
+    animation: fs-fade 300ms ease 520ms both;
+}
+
+@keyframes fs-tile-in {
+    from {
+        transform: scale(0.4) rotate(-12deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fs-drop {
+    0% {
+        transform: translateY(-24px) scale(0.9);
+        opacity: 0;
+    }
+    55% {
+        transform: translateY(0) scale(1.05, 0.92);
+        opacity: 1;
+    }
+    78% {
+        transform: translateY(-2px) scale(0.98, 1.03);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fs-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fs-leaf {
+    from {
+        transform: scale(0) rotate(-35deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fs-rise {
+    from {
+        transform: translateY(110%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fs-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fs-failsafe {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #fruitopia-splash,
+    #fruitopia-splash::after,
+    #fruitopia-splash.is-leaving .fs-stage {
+        transition: opacity 200ms ease;
+        transform: none !important;
+    }
+
+    #fruitopia-splash.is-leaving {
+        opacity: 0;
+    }
+
+    #fruitopia-splash *,
+    #fruitopia-splash *::before {
+        animation: none !important;
+    }
+
+    .fs-logo .fs-stem,
+    .fs-logo .fs-shine {
+        stroke-dashoffset: 0;
+    }
+
+    .fs-progress-bar {
+        transition: none;
+    }
+}

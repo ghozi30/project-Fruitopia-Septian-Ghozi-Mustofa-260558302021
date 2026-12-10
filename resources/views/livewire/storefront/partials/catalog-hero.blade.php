@@ -2,8 +2,8 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-10 sm:pb-14">
         <div class="rounded-xl bg-[#E4EFE8] border border-[#D0E2D7] p-6 sm:p-8 lg:p-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center">
-                <!-- Left Editorial Copy (6 cols) -->
-                <div class="md:col-span-6 space-y-5 lg:space-y-7">
+                <!-- Left Editorial Copy -->
+                <div class="{{ count($topSlides) > 0 ? 'md:col-span-6' : 'md:col-span-12 max-w-3xl' }} space-y-5 lg:space-y-7">
                     <div class="space-y-3 sm:space-y-4">
                         <h1 class="font-display text-3xl sm:text-4xl md:text-[2.5rem] lg:text-[4.25rem] font-normal tracking-tight leading-[1.22] sm:leading-[1.22] md:leading-[1.2] lg:leading-[1.18] text-[#16382B]">
                             Buah Segar Pilihan, <em class="italic font-normal text-[#C0451B]">Panen Setiap Pagi.</em>
@@ -57,12 +57,12 @@
                 </div>
 
                 <!-- Right Editorial Showcase: Top 3 Monthly Best-Sellers Auto-Slide Right -->
-                <div class="md:col-span-6">
                 @if (count($topSlides) > 0)
-                    <div
-                        wire:key="monthly-top-slider"
-                        x-data="{
-                            active: 0,
+                    <div class="md:col-span-6">
+                        <div
+                            wire:key="monthly-top-slider"
+                            x-data="{
+                                active: 0,
                             leaving: null,
                             direction: 'right',
                             total: {{ count($topSlides) }},
@@ -373,8 +373,7 @@
                             </div>
                         </div>
                     </div>
-                        @endif
-                    </div>
-                </div>
+                @endif
             </div>
-        </section>
+        </div>
+    </section>

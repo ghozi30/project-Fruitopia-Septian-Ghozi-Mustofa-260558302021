@@ -53,23 +53,20 @@ class Dashboard extends Component
     public function render(): View
     {
         $currentYear = (int) now()->year;
+        $todayStart = today()->startOfDay();
+        $todayEnd = today()->endOfDay();
 
-        $todayOrdersCount = Order::query()
-            ->whereDate('created_at', today())
-            ->count();
+        $orderStats = Order::query()
+            ->selectRaw('SUM(CASE WHEN created_at >= ? AND created_at <= ? THEN 1 ELSE 0 END) as today_orders_count', [$todayStart, $todayEnd])
+            ->selectRaw('SUM(CASE WHEN status = ? THEN total_price ELSE 0 END) as completed_revenue_total', [Order::STATUS_SELESAI])
+            ->selectRaw('SUM(CASE WHEN status = ? AND created_at >= ? AND created_at <= ? THEN total_price ELSE 0 END) as today_completed_revenue', [Order::STATUS_SELESAI, $todayStart, $todayEnd])
+            ->selectRaw('SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as pending_orders_count', [Order::STATUS_MENUNGGU])
+            ->first();
 
-        $completedRevenueTotal = (int) Order::query()
-            ->where('status', Order::STATUS_SELESAI)
-            ->sum('total_price');
-
-        $todayCompletedRevenue = (int) Order::query()
-            ->where('status', Order::STATUS_SELESAI)
-            ->whereDate('created_at', today())
-            ->sum('total_price');
-
-        $pendingOrdersCount = Order::query()
-            ->where('status', Order::STATUS_MENUNGGU)
-            ->count();
+        $todayOrdersCount = (int) ($orderStats->today_orders_count ?? 0);
+        $completedRevenueTotal = (int) ($orderStats->completed_revenue_total ?? 0);
+        $todayCompletedRevenue = (int) ($orderStats->today_completed_revenue ?? 0);
+        $pendingOrdersCount = (int) ($orderStats->pending_orders_count ?? 0);
 
         $lowStockBaseQuery = Product::query()
             ->active()

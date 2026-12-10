@@ -87,7 +87,7 @@
         />
 
         <!-- Real-Time Product Grid Area -->
-        <div wire:poll.5s.visible class="space-y-6">
+        <div wire:poll.30s.visible class="space-y-6">
             <!-- Section Header -->
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2">
                 <div>

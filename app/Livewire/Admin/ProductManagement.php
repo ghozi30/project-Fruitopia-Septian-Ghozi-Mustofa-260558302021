@@ -390,11 +390,20 @@ class ProductManagement extends Component
      */
     protected function stockSummary(): array
     {
+        $lowThreshold = Product::LOW_STOCK_THRESHOLD;
+
+        $row = Product::query()
+            ->selectRaw('COUNT(*) as total_all')
+            ->selectRaw('SUM(CASE WHEN stock BETWEEN 1 AND ? THEN 1 ELSE 0 END) as total_low', [$lowThreshold])
+            ->selectRaw('SUM(CASE WHEN stock <= 0 THEN 1 ELSE 0 END) as total_out')
+            ->selectRaw('SUM(CASE WHEN is_active = ? THEN 1 ELSE 0 END) as total_inactive', [false])
+            ->first();
+
         return [
-            'all' => Product::query()->count(),
-            'low' => Product::query()->lowStock()->count(),
-            'out' => Product::query()->outOfStock()->count(),
-            'inactive' => Product::query()->where('is_active', false)->count(),
+            'all' => (int) ($row->total_all ?? 0),
+            'low' => (int) ($row->total_low ?? 0),
+            'out' => (int) ($row->total_out ?? 0),
+            'inactive' => (int) ($row->total_inactive ?? 0),
         ];
     }
 

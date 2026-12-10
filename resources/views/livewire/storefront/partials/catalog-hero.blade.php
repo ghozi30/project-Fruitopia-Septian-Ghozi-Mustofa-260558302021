@@ -116,6 +116,17 @@
                                     }
                                 }, 4000);
                             },
+                            destroy() {
+                                this.stop();
+                                if (this.leaveTimer) {
+                                    clearTimeout(this.leaveTimer);
+                                    this.leaveTimer = null;
+                                }
+                                if (this.controlsTimer) {
+                                    clearTimeout(this.controlsTimer);
+                                    this.controlsTimer = null;
+                                }
+                            },
                             stop() {
                                 if (this.timer) {
                                     clearInterval(this.timer);
@@ -185,6 +196,7 @@
                             }
                         }"
                         x-init="start()"
+                        x-on:livewire:navigating.window="destroy()"
                         x-on:mouseenter="paused = true"
                         x-on:mouseleave="paused = false; if (dragging) endDrag($event); hideControls()"
                         x-on:focusin="paused = true; revealControls()"

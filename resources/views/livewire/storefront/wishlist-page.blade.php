@@ -1,4 +1,4 @@
-<div wire:poll.5s.visible class="py-8 sm:py-12">
+<div wire:poll.30s.visible class="py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <!-- Page Header -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6DFD3] pb-6">

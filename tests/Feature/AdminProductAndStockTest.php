@@ -61,10 +61,10 @@ test('admin berhasil menambah produk baru lengkap dengan upload gambar dan slug 
 
     $component = Livewire::actingAs($admin)
         ->test(ProductManagement::class)
-        ->assertSeeHtml('wire:poll.5s.visible')
+        ->assertSeeHtml('wire:poll.30s.visible')
         ->call('create')
         ->assertSet('showProductModal', true)
-        ->assertDontSeeHtml('wire:poll.5s.visible')
+        ->assertDontSeeHtml('wire:poll.30s.visible')
         ->set('name', 'Mangga Harum Manis')
         ->set('price', 28500)
         ->set('stock', 25)

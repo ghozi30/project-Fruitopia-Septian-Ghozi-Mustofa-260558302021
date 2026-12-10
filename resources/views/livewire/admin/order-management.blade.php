@@ -82,7 +82,7 @@
     </div>
 
     <!-- Real-Time Orders List (Mobile Cards + Desktop Table) -->
-    <div @if (! $showDetailModal) wire:poll.5s.visible @endif class="space-y-4">
+    <div @if (! $showDetailModal) wire:poll.30s.visible @endif class="space-y-4">
         <div
             wire:key="orders-pending-sync-{{ (int) ($statusCounts[\App\Models\Order::STATUS_MENUNGGU] ?? 0) }}"
             x-data

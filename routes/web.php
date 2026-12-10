@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Storage;
 
 Route::get('/', ProductCatalog::class)->name('home');
 Route::get('products/{slug}', ProductDetail::class)->name('products.show');
+Route::redirect('checkout', 'cart')->name('checkout');
 
 // Fallback untuk menyajikan file media publik saat symlink public/storage tidak tersedia (mis. lingkungan serverless).
 Route::get('storage/{path}', function (string $path) {

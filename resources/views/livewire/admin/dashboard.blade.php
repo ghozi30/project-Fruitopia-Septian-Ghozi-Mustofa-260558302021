@@ -27,7 +27,7 @@
 
 <div class="space-y-6">
     <!-- Real-Time Operational Overview & Low-Stock Queue -->
-    <div wire:poll.5s.visible class="space-y-6">
+    <div wire:poll.30s.visible class="space-y-6">
         <!-- Live Pending Order Watcher (Triggers Persistent Admin Notification on New Incoming Order) -->
         <div
             wire:key="admin-pending-sync-{{ $pendingOrdersCount }}"

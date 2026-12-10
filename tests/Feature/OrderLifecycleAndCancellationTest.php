@@ -45,7 +45,7 @@ test('buyer hanya bisa melihat pesanannya sendiri dan mendapat 403 forbidden jik
         ->get(route('orders.index'))
         ->assertOk()
         ->assertSeeLivewire(OrderHistory::class)
-        ->assertSeeHtml('wire:poll.5s.visible')
+        ->assertSeeHtml('wire:poll.30s.visible')
         ->assertSee('INV-20261101-BUYERA')
         ->assertDontSee('INV-20261101-BUYERB');
 
@@ -224,7 +224,7 @@ test('admin dapat mengubah status pesanan secara berurutan mengembalikan stok sa
         ->get(route('admin.orders'))
         ->assertOk()
         ->assertSeeLivewire(OrderManagement::class)
-        ->assertSeeHtml('wire:poll.5s.visible')
+        ->assertSeeHtml('wire:poll.30s.visible')
         ->assertSee('INV-20261101-SEQ001')
         ->assertSee('Proses Pesanan');
 

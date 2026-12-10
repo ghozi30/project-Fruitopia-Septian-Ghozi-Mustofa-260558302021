@@ -24,7 +24,7 @@ test('halaman admin dashboard tetap menampilkan keempat kartu ringkasan dengan a
         ->assertOk()
         ->assertSeeLivewire(Dashboard::class)
         ->assertSee('Dashboard Admin Fruitopia')
-        ->assertSeeHtml('wire:poll.5s.visible')
+        ->assertSeeHtml('wire:poll.30s.visible')
         ->assertSee('Pesanan Hari Ini')
         ->assertSee('Total Pendapatan (Selesai)')
         ->assertSee('Rp 0')

@@ -1,4 +1,4 @@
-<div @if (! $showReviewsModal) wire:poll.5s.visible @endif class="py-8 sm:py-12">
+<div @if (! $showReviewsModal) wire:poll.30s.visible @endif class="py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         <!-- Minimal Breadcrumbs -->
         <nav class="flex flex-wrap items-center justify-between gap-3 text-sm md:text-base" aria-label="Breadcrumb">

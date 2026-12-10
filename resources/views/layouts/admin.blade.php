@@ -126,10 +126,10 @@
                             <!-- Real-Time Polling Status -->
                             <div
                                 class="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#E4EFE8] border border-[#D0E2D7] px-3 py-1.5 text-[11px] font-medium text-[#16382B]"
-                                title="Data diperbarui otomatis setiap 5 detik saat tab aktif"
+                                title="Data diperbarui otomatis setiap 30 detik saat tab aktif"
                             >
                                 <span class="h-1.5 w-1.5 rounded-full bg-[#16382B]" aria-hidden="true"></span>
-                                <span>Sinkron 5 dtk</span>
+                                <span>Sinkron 30 dtk</span>
                             </div>
 
                             <!-- Admin Profile Control -->

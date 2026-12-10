@@ -147,7 +147,7 @@
     <!-- Real-Time Product List (Mobile/Tablet Cards + Desktop Table; polling pauses while modal open) -->
     <div
         @if (! $showProductModal && ! $showStockModal)
-            wire:poll.5s.visible
+            wire:poll.30s.visible
         @endif
         class="space-y-4"
     >

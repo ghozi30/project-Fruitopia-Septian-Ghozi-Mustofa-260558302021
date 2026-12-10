@@ -29,7 +29,7 @@ test('buyer dapat mengubah jumlah item di keranjang menghapus item dan ditolak j
         ->get(route('cart.index'))
         ->assertOk()
         ->assertSeeLivewire(CartPage::class)
-        ->assertSeeHtml('wire:poll.5s.visible')
+        ->assertSeeHtml('wire:poll.30s.visible')
         ->assertSee('Mangga Harum Manis')
         ->assertSee('Rp 60.000');
 

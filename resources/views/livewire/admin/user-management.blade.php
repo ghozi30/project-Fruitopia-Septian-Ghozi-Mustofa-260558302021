@@ -82,7 +82,7 @@
     </div>
 
     <!-- Buyers List (Mobile/Tablet Cards + Desktop Table) -->
-    <div wire:poll.5s.visible class="space-y-4">
+    <div wire:poll.30s.visible class="space-y-4">
         @if ($buyers->isEmpty())
             <div class="rounded-xl bg-white border border-[#E6DFD5] px-6 py-16 text-center">
                 <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E4EFE8] border border-[#D0E2D7] text-[#16382B]">

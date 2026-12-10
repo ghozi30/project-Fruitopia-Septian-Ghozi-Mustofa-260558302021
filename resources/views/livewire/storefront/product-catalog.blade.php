@@ -141,6 +141,7 @@
                 </div>
             @else
                 <!-- Editorial Organic Product Grid -->
+                <div class="flex flex-col justify-between min-h-[460px] gap-8">
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
                     @foreach ($products as $product)
                         @php
@@ -306,10 +307,11 @@
 
                 <!-- Pagination -->
                 @if ($products->hasPages())
-                    <div class="pt-8">
-                        {{ $products->links(data: ['scrollTo' => false]) }}
+                    <div class="pt-4 border-t border-[#E6DFD3]">
+                        {{ $products->links(data: ['scrollTo' => '#hasil-etalase-buah']) }}
                     </div>
                 @endif
+                </div>
             @endif
         </div>
     </div>

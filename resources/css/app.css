@@ -2,13 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+    font-family: 'Instrument Serif Fallback';
+    src: local('Times New Roman'), local('Georgia'), local('Liberation Serif');
+    size-adjust: 78%;
+    ascent-override: 115%;
+    descent-override: 28%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans Fallback';
+    src: local('Segoe UI'), local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+    size-adjust: 102%;
+    ascent-override: 96%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+}
+
 @layer base {
     [x-cloak] {
         display: none !important;
     }
 
     html {
-        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, sans-serif;
         background-color: #faf7f2;
         color: #16382b;
         scroll-behavior: smooth;
@@ -28,7 +46,7 @@
 
 @layer utilities {
     .font-display {
-        font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+        font-family: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, 'Times New Roman', serif;
         letter-spacing: -0.02em;
     }
     .animate-float {

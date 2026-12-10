@@ -258,6 +258,8 @@
                                                 <img
                                                     src="{{ $slide['image_url'] }}"
                                                     alt="{{ $slide['name'] }}"
+                                                    width="640"
+                                                    height="400"
                                                     draggable="false"
                                                     @if ($index === 0) fetchpriority="high" loading="eager" @else loading="lazy" @endif
                                                     class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

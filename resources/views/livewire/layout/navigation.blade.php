@@ -23,9 +23,21 @@ new class extends Component
         searchQuery: @js((string) request()->query('q', '')),
         isHome: {{ request()->routeIs('home') ? 'true' : 'false' }},
         homeUrl: @js(route('home')),
+        scrollToCatalog() {
+            const el = document.getElementById('etalase-katalog');
+            if (! el) return;
+            const rect = el.getBoundingClientRect();
+            const offset = window.innerWidth < 640 ? 128 : 84;
+            if (rect.top < offset - 20 || rect.top > offset + 120) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        },
         emitSearch() {
             if (this.isHome) {
                 $dispatch('catalog-search-updated', { search: this.searchQuery });
+                if (this.searchQuery.trim() !== '') {
+                    this.scrollToCatalog();
+                }
             }
         },
         submitSearch() {

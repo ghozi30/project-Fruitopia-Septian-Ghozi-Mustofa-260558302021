@@ -8,8 +8,10 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
@@ -188,12 +190,29 @@ class ProductManagement extends Component
         $storedImagePath = null;
 
         if ($this->image instanceof TemporaryUploadedFile) {
-            $storedImagePath = $this->image->store('products', 'public');
+            if (env('VERCEL')) {
+                $extension = strtolower($this->image->getClientOriginalExtension() ?: $this->image->extension() ?: 'jpg');
+                $storedImagePath = 'products/upload-'.Str::lower((string) Str::ulid()).'.'.$extension;
+                $rawBytes = @file_get_contents($this->image->getRealPath());
 
-            if ($storedImagePath === false) {
-                throw ValidationException::withMessages([
-                    'image' => 'Foto produk gagal disimpan. Silakan coba lagi.',
+                if ($rawBytes === false) {
+                    throw ValidationException::withMessages([
+                        'image' => 'Foto produk gagal dibaca. Silakan coba lagi.',
+                    ]);
+                }
+
+                Cache::store('database')->forever("uploaded_media:{$storedImagePath}", [
+                    'mime' => $this->image->getMimeType() ?: 'image/jpeg',
+                    'data' => base64_encode($rawBytes),
                 ]);
+            } else {
+                $storedImagePath = $this->image->store('products', 'public');
+
+                if ($storedImagePath === false) {
+                    throw ValidationException::withMessages([
+                        'image' => 'Foto produk gagal disimpan. Silakan coba lagi.',
+                    ]);
+                }
             }
         }
 
@@ -233,7 +252,11 @@ class ProductManagement extends Component
         });
 
         if ($replacedImagePath !== null) {
-            Storage::disk('public')->delete($replacedImagePath);
+            if (str_starts_with($replacedImagePath, 'products/upload-')) {
+                Cache::store('database')->forget("uploaded_media:{$replacedImagePath}");
+            } else {
+                Storage::disk('public')->delete($replacedImagePath);
+            }
         }
 
         $this->closeProductModal();
@@ -347,7 +370,11 @@ class ProductManagement extends Component
         $product->delete();
 
         if ($imagePath !== null) {
-            Storage::disk('public')->delete($imagePath);
+            if (str_starts_with($imagePath, 'products/upload-')) {
+                Cache::store('database')->forget("uploaded_media:{$imagePath}");
+            } else {
+                Storage::disk('public')->delete($imagePath);
+            }
         }
 
         $this->notify('Produk berhasil dihapus permanen.');

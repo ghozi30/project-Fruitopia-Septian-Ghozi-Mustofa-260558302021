@@ -118,7 +118,8 @@ class Product extends Model
             return false;
         }
 
-        return Storage::disk('public')->exists($this->image)
+        return str_starts_with($this->image, 'products/upload-')
+            || Storage::disk('public')->exists($this->image)
             || is_file(public_path('storage/'.$this->image));
     }
 

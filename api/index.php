@@ -25,11 +25,17 @@ foreach ($vercelDefaults as $key => $value) {
     }
 }
 
-// Ensure writable view compilation directory exists on Vercel's read-only filesystem.
-$compiledViewsPath = getenv('VIEW_COMPILED_PATH') ?: '/tmp/views';
+// Ensure writable view compilation & temporary upload directories exist on Vercel's read-only filesystem.
+$writableDirs = [
+    getenv('VIEW_COMPILED_PATH') ?: '/tmp/views',
+    '/tmp/storage/app/private/livewire-tmp',
+    '/tmp/storage/app/public/products',
+];
 
-if (! is_dir($compiledViewsPath)) {
-    @mkdir($compiledViewsPath, 0755, true);
+foreach ($writableDirs as $dir) {
+    if (! is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
 }
 
 require __DIR__.'/../public/index.php';

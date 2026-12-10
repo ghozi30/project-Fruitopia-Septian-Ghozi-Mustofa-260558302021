@@ -1,5 +1,5 @@
 <div
-    wire:poll.15s.visible="refreshCount"
+    wire:poll.30s.visible="refreshCount"
     x-data
     x-init="
         window.dispatchEvent(new CustomEvent('navbar-orders-count', { detail: { count: Number($wire.unreadCount || 0) } }));

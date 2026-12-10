@@ -185,7 +185,7 @@ new class extends Component
                                 @if (auth()->user()->isBuyer())
                                     <livewire:storefront.navbar-wishlist-badge variant="dropdown" wire:key="nav-wishlist-dropdown" />
                                     <livewire:storefront.navbar-cart-badge variant="dropdown" wire:key="nav-cart-dropdown" />
-                                    <livewire:storefront.navbar-orders-badge variant="dropdown" wire:key="nav-orders-dropdown" />
+                                    <livewire:storefront.navbar-orders-badge variant="dropdown" :initial-count="$initialOrdersCount" wire:key="nav-orders-dropdown" />
 
                                     <div class="my-1 border-t border-[#E6DFD5]"></div>
                                 @endif
@@ -215,7 +215,7 @@ new class extends Component
                                         <span>Dashboard Admin</span>
                                     </a>
 
-                                    <livewire:storefront.navbar-orders-badge variant="dropdown" wire:key="nav-orders-dropdown" />
+                                    <livewire:storefront.navbar-orders-badge variant="dropdown" :initial-count="$initialOrdersCount" wire:key="nav-orders-dropdown" />
                                 @endif
                             </div>
 

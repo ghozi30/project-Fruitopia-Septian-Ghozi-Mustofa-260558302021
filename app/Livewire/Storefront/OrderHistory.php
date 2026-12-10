@@ -101,6 +101,7 @@ class OrderHistory extends Component
 
         if ($this->statusFilter !== 'all' && Auth::check()) {
             OrderStatusBadgeTracker::markStatusSeen((int) Auth::id(), $this->statusFilter);
+            $this->dispatch('orders-badge-updated');
         }
     }
 

@@ -17,9 +17,16 @@ class NavbarOrdersBadge extends Component
     /**
      * Initialize the unread order status counter on mount.
      */
-    public function mount(string $variant = 'desktop'): void
+    public function mount(string $variant = 'desktop', ?int $initialCount = null): void
     {
         $this->variant = $variant;
+
+        if ($initialCount !== null) {
+            $this->unreadCount = $initialCount;
+
+            return;
+        }
+
         $this->refreshCount();
     }
 

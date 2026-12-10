@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Order;
+use Illuminate\Contracts\Cache\Repository as CacheRepository;
 use Illuminate\Support\Facades\Cache;
 
 class OrderStatusBadgeTracker
@@ -83,7 +84,7 @@ class OrderStatusBadgeTracker
             $seen[$order->id] = self::signature($order);
         }
 
-        Cache::forever(self::cacheKey($userId), $seen);
+        self::cacheStore()->forever(self::cacheKey($userId), $seen);
     }
 
     /**
@@ -91,9 +92,20 @@ class OrderStatusBadgeTracker
      */
     protected static function seenMap(int $userId): array
     {
-        $stored = Cache::get(self::cacheKey($userId));
+        $stored = self::cacheStore()->get(self::cacheKey($userId));
 
         return is_array($stored) ? $stored : [];
+    }
+
+    protected static function cacheStore(): CacheRepository
+    {
+        $default = (string) config('cache.default', 'database');
+
+        if ($default === 'array' && ! app()->runningUnitTests()) {
+            return Cache::store('database');
+        }
+
+        return Cache::store($default);
     }
 
     protected static function signature(Order $order): string

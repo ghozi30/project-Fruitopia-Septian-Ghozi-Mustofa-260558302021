@@ -1,11 +1,14 @@
 <!-- Order Detail Modal -->
 @if ($showDetailModal && $selectedOrder)
     <div
-        class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#16382B]/55 backdrop-blur-sm p-4"
+        class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-[#16382B]/55 backdrop-blur-sm p-4"
         role="dialog"
         aria-modal="true"
         aria-labelledby="order-detail-title"
-        x-data
+        x-data="{
+            init() { document.body.classList.add('overflow-hidden'); },
+            destroy() { document.body.classList.remove('overflow-hidden'); }
+        }"
         x-on:keydown.escape.window="$wire.closeDetailModal()"
     >
         <div

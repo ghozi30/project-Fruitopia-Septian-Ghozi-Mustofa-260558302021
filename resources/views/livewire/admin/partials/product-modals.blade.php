@@ -1,11 +1,14 @@
     <!-- Modal Form Tambah & Edit Produk (Fitur 12) -->
     @if ($showProductModal)
         <div
-            class="fixed inset-0 z-50 overflow-y-auto"
+            class="fixed inset-0 z-50 overflow-y-auto overscroll-contain"
             role="dialog"
             aria-modal="true"
             aria-labelledby="product-modal-title"
-            x-data
+            x-data="{
+                init() { document.body.classList.add('overflow-hidden'); },
+                destroy() { document.body.classList.remove('overflow-hidden'); }
+            }"
             x-on:keydown.escape.window="$wire.closeProductModal()"
         >
             <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
@@ -193,11 +196,14 @@
     <!-- Modal Kelola & Koreksi Stok Cepat (Fitur 13) -->
     @if ($showStockModal && $stockProduct)
         <div
-            class="fixed inset-0 z-50 overflow-y-auto"
+            class="fixed inset-0 z-50 overflow-y-auto overscroll-contain"
             role="dialog"
             aria-modal="true"
             aria-labelledby="stock-modal-title"
-            x-data
+            x-data="{
+                init() { document.body.classList.add('overflow-hidden'); },
+                destroy() { document.body.classList.remove('overflow-hidden'); }
+            }"
             x-on:keydown.escape.window="$wire.closeStockModal()"
         >
             <div class="flex min-h-full items-center justify-center p-4 sm:p-6">

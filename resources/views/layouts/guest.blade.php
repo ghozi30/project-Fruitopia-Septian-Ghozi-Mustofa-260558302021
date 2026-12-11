@@ -40,23 +40,23 @@
 
         <main class="h-[100dvh] w-full flex flex-col justify-center items-center px-4 py-3 sm:px-6 sm:py-4 bg-[#FAF6F0] overflow-y-auto lg:overflow-hidden">
             <!-- Minimal Brand Header -->
-            <div class="mb-3 sm:mb-4 text-center shrink-0">
-                <a href="{{ route('home') }}" wire:navigate.hover class="inline-flex items-center gap-2 group">
-                    <x-application-logo alt="Logo Fruitopia" class="w-7 h-7" />
-                    <span class="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight text-[#1A362D]">
+            <div class="mb-3 sm:mb-4 md:mb-5 lg:mb-4 text-center shrink-0">
+                <a href="{{ route('home') }}" wire:navigate.hover class="inline-flex items-center gap-2 md:gap-2.5 lg:gap-2 group">
+                    <x-application-logo alt="Logo Fruitopia" class="w-7 h-7 md:w-9 md:h-9 lg:w-7 lg:h-7" />
+                    <span class="font-display text-2xl sm:text-[1.75rem] md:text-[2.1rem] lg:text-[1.75rem] font-normal tracking-tight text-[#1A362D]">
                         Fruitopia
                     </span>
                 </a>
             </div>
 
             <!-- Centered Compact Editorial Auth Surface -->
-            <div class="w-full max-w-[380px] sm:max-w-[440px] rounded-xl bg-white border border-[#E6DFD3] px-5 py-5 sm:px-7 sm:py-6 shrink-0">
+            <div class="w-full max-w-[380px] sm:max-w-[440px] md:max-w-[520px] lg:max-w-[460px] rounded-xl bg-white border border-[#E6DFD3] px-5 py-5 sm:px-7 sm:py-6 md:px-9 md:py-8 lg:px-7 lg:py-6 shrink-0">
                 {{ $slot }}
             </div>
 
             <!-- Compact Bottom Navigation -->
-            <div class="mt-3 sm:mt-4 text-center shrink-0">
-                <a href="{{ route('home') }}" wire:navigate.hover class="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C6660] hover:text-[#1A362D] transition">
+            <div class="mt-3 sm:mt-4 md:mt-5 lg:mt-4 text-center shrink-0">
+                <a href="{{ route('home') }}" wire:navigate.hover class="inline-flex items-center gap-1.5 text-xs md:text-sm lg:text-xs font-medium text-[#5C6660] hover:text-[#1A362D] transition">
                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                     </svg>

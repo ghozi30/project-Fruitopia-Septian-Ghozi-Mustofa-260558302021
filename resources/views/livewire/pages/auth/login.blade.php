@@ -32,15 +32,15 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     {{-- Header --}}
-    <div class="mb-4 sm:mb-5 text-center">
-        <h1 class="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#1A362D]">Selamat datang kembali</h1>
-        <p class="mt-1 text-xs text-[#5C6660]">Masuk untuk lanjut belanja buah segar pilihan Anda.</p>
+    <div class="mb-4 sm:mb-5 md:mb-6 lg:mb-5 text-center">
+        <h1 class="font-display text-2xl sm:text-3xl md:text-[2.125rem] lg:text-3xl font-normal tracking-tight text-[#1A362D]">Selamat datang kembali</h1>
+        <p class="mt-1 text-xs md:text-sm lg:text-xs text-[#5C6660]">Masuk untuk lanjut belanja buah segar pilihan Anda.</p>
     </div>
 
     <!-- Session Status -->
     <x-auth-session-status class="mb-3 rounded-lg bg-[#E6EFE9] border border-[#D2DFD6] px-3.5 py-2 text-xs text-[#1A362D]" :status="session('status')" />
 
-    <form wire:submit="login" class="space-y-3.5">
+    <form wire:submit="login" class="space-y-3.5 md:space-y-4 lg:space-y-3.5">
         <!-- Email Address -->
         <div>
             <x-input-label for="email" :value="__('Email')" />
@@ -48,7 +48,7 @@ new #[Layout('layouts.guest')] class extends Component
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[#5C6660]">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
                 </span>
-                <x-text-input wire:model="form.email" id="email" class="block w-full py-2 pl-9 text-sm" type="email" name="email" placeholder="nama@email.com" required autofocus autocomplete="username" />
+                <x-text-input wire:model="form.email" id="email" class="block w-full py-2 md:py-2.5 lg:py-2 pl-9 text-sm md:text-base lg:text-sm" type="email" name="email" placeholder="nama@email.com" required autofocus autocomplete="username" />
             </div>
             <x-input-error :messages="$errors->get('form.email')" class="mt-1" />
         </div>
@@ -63,7 +63,7 @@ new #[Layout('layouts.guest')] class extends Component
                     </a>
                 @endif
             </div>
-            <x-password-input wire:model="form.password" id="password" class="py-2 pl-9 text-sm"
+            <x-password-input wire:model="form.password" id="password" class="py-2 md:py-2.5 lg:py-2 pl-9 text-sm md:text-base lg:text-sm"
                             name="password"
                             placeholder="••••••••"
                             required autocomplete="current-password">
@@ -82,7 +82,7 @@ new #[Layout('layouts.guest')] class extends Component
             <span class="ms-2 text-xs sm:text-sm text-[#5C6660]">Ingat saya</span>
         </label>
 
-        <x-primary-button class="w-full py-2.5 text-sm" wire:loading.attr="disabled" wire:target="login">
+        <x-primary-button class="w-full py-2.5 md:py-3 lg:py-2.5 text-sm md:text-base lg:text-sm" wire:loading.attr="disabled" wire:target="login">
             <span wire:loading.remove wire:target="login">Masuk Sekarang</span>
             <span wire:loading wire:target="login">Memproses...</span>
             <svg wire:loading.remove wire:target="login" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>

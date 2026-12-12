@@ -102,7 +102,7 @@
                 <div class="flex items-center justify-between gap-3 rounded-xl bg-[#E4EFE8] border border-[#D0E2D7] px-4 sm:px-5 py-4">
                     <div>
                         <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#16382B]">Total Tagihan COD</span>
-                        <span class="text-[11px] text-[#55635C]">Disiapkan tunai saat kurir tiba</span>
+                        <span class="text-[11px] text-[#55635C]">Disiapkan tunai saat kurir tiba • Ongkos kirim gratis</span>
                     </div>
                     <span class="text-xl sm:text-2xl font-bold text-[#16382B] tabular-nums">{{ $selectedOrder->formattedTotalPrice }}</span>
                 </div>

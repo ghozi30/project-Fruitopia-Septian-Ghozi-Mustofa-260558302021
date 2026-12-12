@@ -288,6 +288,10 @@
                                         <span class="text-[#5C6660]">Alamat Pengiriman:</span>
                                         <p class="font-medium text-[#1A362D] leading-relaxed mt-0.5 whitespace-pre-line">{{ $order->shipping_address }}</p>
                                     </div>
+                                    <div class="flex items-center justify-between pt-1 border-t border-[#E6DFD3]">
+                                        <span class="text-[#5C6660]">Ongkos Kirim:</span>
+                                        <span class="font-semibold text-[#1A362D]">Gratis (Lokal)</span>
+                                    </div>
                                 </div>
 
                                 <div class="pt-4 border-t border-[#E6DFD3] flex flex-wrap items-center justify-between gap-3">

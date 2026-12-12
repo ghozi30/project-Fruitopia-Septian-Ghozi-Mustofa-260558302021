@@ -260,6 +260,10 @@
                                 <span>Total Buah ({{ $totalUnits }} unit)</span>
                                 <span class="font-medium text-[#1A362D] tabular-nums">{{ $formattedTotalPrice }}</span>
                             </div>
+                            <div class="flex items-center justify-between text-sm text-[#5C6660]">
+                                <span>Ongkos Kirim</span>
+                                <span class="font-medium text-[#1A362D]">Gratis (Pengiriman Lokal)</span>
+                            </div>
                             <div class="flex items-center justify-between pt-3 border-t border-[#E6E1D6]">
                                 <span class="text-sm font-semibold text-[#1A362D]">Total Pembayaran</span>
                                 <span class="text-2xl font-semibold text-[#1A362D] tabular-nums">{{ $formattedTotalPrice }}</span>

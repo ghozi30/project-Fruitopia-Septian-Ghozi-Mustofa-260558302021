@@ -97,6 +97,7 @@ test('admin berhasil menambah produk baru lengkap dengan upload gambar dan slug 
         ->set('name', 'Mangga Harum Manis')
         ->set('price', 30000)
         ->set('stock', 10)
+        ->set('unit', 'pack')
         ->set('description', 'Mangga grade super kemasan 1 kg.')
         ->set('image', makeFakeImageUpload('mangga-kedua.png'))
         ->call('save')
@@ -105,6 +106,7 @@ test('admin berhasil menambah produk baru lengkap dengan upload gambar dan slug 
     $this->assertDatabaseHas('products', [
         'name' => 'Mangga Harum Manis',
         'slug' => 'mangga-harum-manis-2',
+        'unit' => 'pack',
     ]);
 });
 

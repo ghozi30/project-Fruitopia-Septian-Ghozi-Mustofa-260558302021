@@ -360,9 +360,9 @@
                                             </a>
                                             <p class="mt-0.5 text-xs text-[#5C6660] tabular-nums">
                                                 @if ($slide['is_monthly'])
-                                                    Terjual {{ $slide['total_sold'] }} unit bulan ini
+                                                    Terjual {{ $slide['total_sold'] }} {{ $slide['unit'] ?? 'unit' }} bulan ini
                                                 @else
-                                                    Terjual {{ $slide['total_sold'] }} unit
+                                                    Terjual {{ $slide['total_sold'] }} {{ $slide['unit'] ?? 'unit' }}
                                                 @endif
                                             </p>
                                         </div>
@@ -370,6 +370,7 @@
                                         <div class="text-right shrink-0">
                                             <p class="text-base font-semibold text-[#1A362D] tabular-nums">
                                                 {{ $slide['formatted_price'] }}
+                                                <span class="text-xs font-normal text-[#5C6660]">/ {{ $slide['unit'] ?? 'unit' }}</span>
                                             </p>
                                             <a
                                                 href="{{ route('products.show', $slide['slug']) }}"

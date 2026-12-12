@@ -119,6 +119,7 @@ test('halaman detail produk menampilkan informasi lengkap beserta ulasan pembeli
         'description' => 'Stroberi petik pagi manis asam segar kaya vitamin C.',
         'price' => 45000,
         'stock' => 14,
+        'unit' => 'pack',
         'is_active' => true,
     ]);
 
@@ -146,7 +147,8 @@ test('halaman detail produk menampilkan informasi lengkap beserta ulasan pembeli
         ->assertSeeLivewire(ProductDetail::class)
         ->assertSee('Stroberi Ciwidey Segar')
         ->assertSee('Rp 45.000')
-        ->assertSee('Tersedia: 14 buah')
+        ->assertSee('Tersedia: 14 pack')
+        ->assertSee('/ pack')
         ->assertSee('Stroberi petik pagi manis asam segar kaya vitamin C.')
         ->assertSee('Siti Rahma')
         ->assertSee('Buahnya sangat segar dan manis sekali!');
@@ -348,7 +350,7 @@ test('showcase buah terlaris hanya menampilkan produk dengan transaksi selesai d
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('#1 Mangga Harum Manis')
-        ->assertSee('Terjual 2 unit')
+        ->assertSee('Terjual 2 kg')
         ->assertSee('#2 Kiwi Zespri')
         ->assertDontSee('#1 Leci Merah Baru')
         ->assertDontSee('#2 Leci Merah Baru')

@@ -271,8 +271,8 @@ test('komponen asisten AI Tanya Buah berhasil mengirim pertanyaan ke endpoint Ge
             && ($contents[0]['role'] ?? null) === 'user'
             && str_contains($systemText, 'Tanya Buah')
             && str_contains($systemText, 'Jeruk Medan Manis')
-            && str_contains($systemText, 'Rp 28.000')
-            && str_contains($systemText, '14 buah')
+            && str_contains($systemText, 'Rp 28.000/kg')
+            && str_contains($systemText, '14 kg')
             && ! str_contains($systemText, 'Leci Import Kosong')
             && ! str_contains($systemText, 'Sirsak Arsip Nonaktif')
             && str_contains($contentsJson, 'Buah apa yang bagus untuk daya tahan tubuh?');

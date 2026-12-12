@@ -239,12 +239,15 @@
                             <div class="rounded-lg border border-[#E6DFD5] bg-[#FAF7F2] px-3 py-2.5 flex items-center justify-between gap-2">
                                 <div>
                                     <span class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#55635C]">Harga</span>
-                                    <span class="text-sm font-bold text-[#16382B] tabular-nums">{{ $product->formattedPrice }}</span>
+                                    <span class="text-sm font-bold text-[#16382B] tabular-nums">
+                                        {{ $product->formattedPrice }}
+                                        <span class="text-[11px] font-medium text-[#55635C]">/ {{ $product->unitLabel() }}</span>
+                                    </span>
                                 </div>
 
                                 <div class="flex items-center gap-2">
                                     <span class="text-xs font-bold tabular-nums {{ $product->isOutOfStock() || $product->isLowStock() ? 'text-[#C0451B]' : 'text-[#16382B]' }}">
-                                        Stok: {{ $product->stock }}
+                                        Stok: {{ $product->stock }} {{ $product->unitLabel() }}
                                     </span>
 
                                     @if ($product->stock === 0)
@@ -374,13 +377,14 @@
                                         <span class="text-sm font-bold text-[#16382B] tabular-nums">
                                             {{ $product->formattedPrice }}
                                         </span>
+                                        <span class="text-xs font-medium text-[#55635C]">/ {{ $product->unitLabel() }}</span>
                                     </td>
 
                                     <!-- Stok & Badge Otomatis -->
                                     <td class="whitespace-nowrap px-4 py-4">
                                         <div class="flex items-center gap-2.5">
                                             <span class="text-sm font-bold tabular-nums {{ $product->isOutOfStock() || $product->isLowStock() ? 'text-[#C0451B]' : 'text-[#16382B]' }}">
-                                                {{ $product->stock }}
+                                                {{ $product->stock }} <span class="text-xs font-medium text-[#55635C]">{{ $product->unitLabel() }}</span>
                                             </span>
 
                                             @if ($product->stock === 0)

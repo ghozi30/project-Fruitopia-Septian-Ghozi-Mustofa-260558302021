@@ -73,6 +73,8 @@ class ProductManagement extends Component
 
     public int|string $stock = 0;
 
+    public string $unit = Product::DEFAULT_UNIT;
+
     public string $description = '';
 
     public bool $is_active = true;
@@ -166,6 +168,7 @@ class ProductManagement extends Component
         $this->name = $product->name;
         $this->price = $product->price;
         $this->stock = $product->stock;
+        $this->unit = $product->unitLabel();
         $this->description = $product->description;
         $this->is_active = $product->is_active;
 
@@ -181,6 +184,7 @@ class ProductManagement extends Component
             'name' => ['required', 'string', 'min:3', 'max:255'],
             'price' => ['required', 'integer', 'min:100', 'max:100000000'],
             'stock' => ['required', 'integer', 'min:0', 'max:100000'],
+            'unit' => ['required', 'string', Rule::in(array_keys(Product::UNIT_OPTIONS))],
             'description' => ['required', 'string', 'max:5000'],
             'is_active' => ['boolean'],
             'image' => $this->imageRules(),
@@ -228,6 +232,7 @@ class ProductManagement extends Component
             $attributes = [
                 'name' => trim($validated['name']),
                 'price' => (int) $validated['price'],
+                'unit' => $validated['unit'],
                 'description' => trim($validated['description']),
                 'is_active' => (bool) $validated['is_active'],
             ];
@@ -462,6 +467,7 @@ class ProductManagement extends Component
             'name',
             'price',
             'stock',
+            'unit',
             'description',
             'is_active',
             'image',

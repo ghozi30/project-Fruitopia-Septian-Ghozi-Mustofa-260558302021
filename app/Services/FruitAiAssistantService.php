@@ -147,9 +147,10 @@ class FruitAiAssistantService
             $catalogContext = $availableProducts
                 ->map(function (Product $product): string {
                     $formattedPrice = $this->formatRupiah((int) $product->price);
+                    $unit = $product->unitLabel();
                     $shortDescription = trim((string) $product->description);
 
-                    return "- {$product->name} | Harga: {$formattedPrice} | Sisa Stok: {$product->stock} buah | Deskripsi: {$shortDescription}";
+                    return "- {$product->name} | Harga: {$formattedPrice}/{$unit} | Sisa Stok: {$product->stock} {$unit} | Deskripsi: {$shortDescription}";
                 })
                 ->implode("\n");
         }

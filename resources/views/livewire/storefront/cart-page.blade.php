@@ -108,7 +108,7 @@
                                             @endif
 
                                             <p class="mt-0.5 text-sm font-medium text-[#1A362D] tabular-nums">
-                                                {{ $product?->formattedPrice ?? 'Rp 0' }} <span class="text-xs font-normal text-[#5C6660]">/ unit</span>
+                                                {{ $product?->formattedPrice ?? 'Rp 0' }} <span class="text-xs font-normal text-[#5C6660]">/ {{ $product?->unitLabel() ?? 'unit' }}</span>
                                             </p>
                                         </div>
 

@@ -151,7 +151,7 @@
 
                                     <div class="flex items-center justify-between gap-2 text-xs text-[#5C6660]">
                                         <span class="tabular-nums {{ $isSoldOut ? 'text-[#C0451B] font-medium' : '' }}">
-                                            {{ $isSoldOut ? 'Stok: 0' : 'Stok: '.$product->stock }}
+                                            {{ $isSoldOut ? 'Stok: 0' : 'Stok: '.$product->stock.' '.$product->unitLabel() }}
                                         </span>
 
                                         @if ($avgRating !== null)
@@ -172,6 +172,7 @@
                                 <div class="mt-auto pt-4 border-t border-[#E6DFD3] space-y-3">
                                     <p class="text-base font-semibold text-[#1A362D] tabular-nums">
                                         {{ $product->formattedPrice }}
+                                        <span class="text-xs font-normal text-[#5C6660]">/ {{ $product->unitLabel() }}</span>
                                     </p>
 
                                     <div class="grid grid-cols-2 gap-2">

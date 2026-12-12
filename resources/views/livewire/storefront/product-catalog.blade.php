@@ -255,7 +255,7 @@
 
                                     <div class="flex items-center justify-between gap-2 text-xs text-[#5C6660]">
                                         <span class="tabular-nums {{ $isSoldOut ? 'text-[#C0451B] font-medium' : '' }}">
-                                            {{ $isSoldOut ? 'Stok habis' : 'Tersedia '.$product->stock.' unit' }}
+                                            {{ $isSoldOut ? 'Stok habis' : 'Tersedia '.$product->stock.' '.$product->unitLabel() }}
                                         </span>
 
                                         <span class="inline-flex items-center gap-1 tabular-nums text-[#5C6660]">
@@ -282,6 +282,7 @@
                                 <div class="mt-auto pt-4 border-t border-[#E6E1D6] flex items-center justify-between gap-3">
                                     <p class="text-base font-semibold text-[#1A362D] tabular-nums whitespace-nowrap">
                                         {{ $product->formattedPrice }}
+                                        <span class="text-xs font-normal text-[#5C6660]">/ {{ $product->unitLabel() }}</span>
                                     </p>
 
                                     <button

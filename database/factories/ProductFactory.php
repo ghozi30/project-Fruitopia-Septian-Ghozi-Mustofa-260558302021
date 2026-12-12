@@ -26,6 +26,7 @@ class ProductFactory extends Factory
             'description' => fake()->paragraph(),
             'price' => fake()->numberBetween(10000, 100000),
             'stock' => fake()->numberBetween(10, 50),
+            'unit' => Product::DEFAULT_UNIT,
             'image' => 'products/default-fruit.jpg',
             'is_active' => true,
         ];

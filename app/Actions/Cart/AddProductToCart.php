@@ -63,9 +63,10 @@ class AddProductToCart
             $newTotalQuantity = $existingQuantity + $quantity;
 
             if ($newTotalQuantity > $product->stock) {
+                $unit = $product->unitLabel();
                 $message = $existingQuantity > 0
-                    ? "Jumlah melebihi stok tersedia ({$product->stock} buah). Anda sudah memiliki {$existingQuantity} buah di keranjang."
-                    : "Jumlah melebihi stok tersedia. Sisa stok {$product->name} saat ini hanya {$product->stock} buah.";
+                    ? "Jumlah melebihi stok tersedia ({$product->stock} {$unit}). Anda sudah memiliki {$existingQuantity} {$unit} di keranjang."
+                    : "Jumlah melebihi stok tersedia. Sisa stok {$product->name} saat ini hanya {$product->stock} {$unit}.";
 
                 throw ValidationException::withMessages([
                     'quantity' => $message,

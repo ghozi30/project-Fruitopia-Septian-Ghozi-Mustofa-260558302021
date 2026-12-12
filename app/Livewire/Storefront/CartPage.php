@@ -63,7 +63,8 @@ class CartPage extends Component
         }
 
         if ($cartItem->quantity + 1 > $product->stock) {
-            $message = "Jumlah {$product->name} tidak boleh melebihi sisa stok tersedia ({$product->stock} buah).";
+            $unit = $product->unitLabel();
+            $message = "Jumlah {$product->name} tidak boleh melebihi sisa stok tersedia ({$product->stock} {$unit}).";
             $this->addError('cart', $message);
             $this->warn($message);
 
@@ -120,7 +121,8 @@ class CartPage extends Component
         }
 
         if ($quantity > $product->stock) {
-            $message = "Jumlah {$product->name} melebihi sisa stok tersedia ({$product->stock} buah).";
+            $unit = $product->unitLabel();
+            $message = "Jumlah {$product->name} melebihi sisa stok tersedia ({$product->stock} {$unit}).";
             $this->addError('cart', $message);
             $this->warn($message);
 

@@ -49,6 +49,23 @@ class Product extends Model
     public const LOW_STOCK_THRESHOLD = 5;
 
     /**
+     * Default selling unit for products.
+     */
+    public const DEFAULT_UNIT = 'kg';
+
+    /**
+     * Supported selling unit options keyed by unit value.
+     *
+     * @var array<string, string>
+     */
+    public const UNIT_OPTIONS = [
+        'kg' => 'kg (per kilogram)',
+        'pack' => 'pack (per kemasan)',
+        'buah' => 'buah (per buah utuh)',
+        'sisir' => 'sisir (per sisir)',
+    ];
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
@@ -59,6 +76,7 @@ class Product extends Model
         'description',
         'price',
         'stock',
+        'unit',
         'image',
         'is_active',
     ];
@@ -83,6 +101,16 @@ class Product extends Model
     public function canBeDeletedPermanently(): bool
     {
         return ! $this->orderItems()->exists();
+    }
+
+    /**
+     * Get the normalized display unit label for this product.
+     */
+    public function unitLabel(): string
+    {
+        $unit = strtolower(trim((string) $this->unit));
+
+        return array_key_exists($unit, self::UNIT_OPTIONS) ? $unit : self::DEFAULT_UNIT;
     }
 
     /**

@@ -142,7 +142,7 @@
                             @else
                                 <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E6E1D6] bg-[#FAF8F5] px-3 py-1 text-xs md:text-sm font-medium text-[#1A362D] tabular-nums">
                                     <span class="h-1.5 w-1.5 rounded-full bg-[#1A362D]"></span>
-                                    Tersedia: {{ $product->stock }} buah
+                                    Tersedia: {{ $product->stock }} {{ $product->unitLabel() }}
                                 </span>
                             @endif
 
@@ -178,7 +178,7 @@
                                     {{ $product->formattedPrice }}
                                 </p>
                                 <span class="text-sm md:text-base text-[#5C6660]">
-                                    / unit
+                                    / {{ $product->unitLabel() }}
                                 </span>
                             </div>
                         </div>
@@ -201,7 +201,7 @@
                                 <svg class="h-4 w-4 shrink-0 text-[#1A362D]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                                 </svg>
-                                <span>Sudah ada <strong class="font-semibold tabular-nums">{{ $existingCartQuantity }}</strong> unit buah ini di keranjang Anda.</span>
+                                <span>Sudah ada <strong class="font-semibold tabular-nums">{{ $existingCartQuantity }}</strong> {{ $product->unitLabel() }} produk ini di keranjang Anda.</span>
                             </div>
                         @endif
 
@@ -232,7 +232,7 @@
                                 <span>Subtotal Belanja</span>
                                 <span class="font-semibold text-[#1A362D] tabular-nums">
                                     Rp {{ number_format($subtotalPrice, 0, ',', '.') }}
-                                    <span class="text-xs md:text-sm font-normal text-[#5C6660]">({{ $currentQty }} unit)</span>
+                                    <span class="text-xs md:text-sm font-normal text-[#5C6660]">({{ $currentQty }} {{ $product->unitLabel() }})</span>
                                 </span>
                             </div>
 

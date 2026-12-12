@@ -30,6 +30,7 @@ trait HasProductValidationMessages
             'stockAmount.not_in' => 'Jumlah penyesuaian stok tidak boleh 0.',
             'stockAmount.between' => 'Jumlah penyesuaian stok harus di antara -100.000 dan 100.000.',
             'stockMode.in' => 'Mode kelola stok tidak valid.',
+            'unit.in' => 'Satuan jual produk tidak valid.',
         ];
     }
 
@@ -44,6 +45,7 @@ trait HasProductValidationMessages
             'name' => 'Nama buah',
             'price' => 'Harga',
             'stock' => 'Stok',
+            'unit' => 'Satuan jual',
             'description' => 'Deskripsi',
             'is_active' => 'Status aktif',
             'image' => 'Foto produk',

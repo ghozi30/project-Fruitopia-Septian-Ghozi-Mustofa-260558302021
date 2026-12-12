@@ -225,12 +225,13 @@ class ProductCatalog extends Component
             ->join('products', 'products.id', '=', 'order_items.product_id')
             ->where('orders.status', Order::STATUS_SELESAI)
             ->where('products.is_active', true)
-            ->groupBy('products.id', 'products.name', 'products.slug', 'products.price', 'products.image')
+            ->groupBy('products.id', 'products.name', 'products.slug', 'products.price', 'products.unit', 'products.image')
             ->select(
                 'products.id',
                 'products.name',
                 'products.slug',
                 'products.price',
+                'products.unit',
                 'products.image',
                 DB::raw('COALESCE(SUM(order_items.quantity), 0) as total_sold'),
             )
@@ -252,6 +253,7 @@ class ProductCatalog extends Component
                 'name' => $row->name,
                 'slug' => $row->slug,
                 'price' => $row->price,
+                'unit' => $row->unit ?? Product::DEFAULT_UNIT,
                 'image' => $row->image,
             ]);
             $product->id = (int) $row->id;
@@ -262,6 +264,7 @@ class ProductCatalog extends Component
                 'name' => $product->name,
                 'slug' => $product->slug,
                 'formatted_price' => $product->formattedPrice,
+                'unit' => $product->unitLabel(),
                 'image_url' => $product->imageUrl ?? asset('storage/products/default-fruit.jpg'),
                 'webp_url' => $product->webpUrl,
                 'total_sold' => $totalSold,

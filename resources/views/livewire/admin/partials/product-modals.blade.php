@@ -60,8 +60,8 @@
                             <x-input-error :messages="$errors->get('name')" class="mt-1.5" />
                         </div>
 
-                        <!-- Harga & Stok -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Harga, Satuan & Stok -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
                                 <x-input-label for="product-price" value="Harga Satuan (Rp)" />
                                 <x-text-input
@@ -75,6 +75,20 @@
                                     required
                                 />
                                 <x-input-error :messages="$errors->get('price')" class="mt-1.5" />
+                            </div>
+
+                            <div>
+                                <x-input-label for="product-unit" value="Satuan Jual" />
+                                <select
+                                    id="product-unit"
+                                    wire:model="unit"
+                                    class="mt-1 block w-full rounded-md border-[#E6DFD5] bg-white px-3 py-2 text-sm text-[#16382B] focus:border-[#16382B] focus:ring-[#16382B]"
+                                >
+                                    @foreach (\App\Models\Product::UNIT_OPTIONS as $unitValue => $unitLabel)
+                                        <option value="{{ $unitValue }}">{{ $unitLabel }}</option>
+                                    @endforeach
+                                </select>
+                                <x-input-error :messages="$errors->get('unit')" class="mt-1.5" />
                             </div>
 
                             <div>

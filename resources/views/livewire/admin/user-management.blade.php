@@ -191,19 +191,36 @@
                                         </span>
                                     </button>
                                 @else
-                                    <button
-                                        type="button"
-                                        wire:click="toggleUserStatus({{ $buyer->id }})"
-                                        wire:loading.attr="disabled"
-                                        wire:target="toggleUserStatus({{ $buyer->id }})"
-                                        class="w-full inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full bg-[#16382B] px-4 py-1.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#10291F] disabled:opacity-50 transition"
-                                    >
-                                        <span wire:loading.remove wire:target="toggleUserStatus({{ $buyer->id }})">Aktifkan Akun</span>
-                                        <span wire:loading.inline-flex wire:target="toggleUserStatus({{ $buyer->id }})" class="items-center gap-1">
-                                            <svg class="h-3 w-3 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
-                                            <span>Memproses...</span>
-                                        </span>
-                                    </button>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button
+                                            type="button"
+                                            wire:click="toggleUserStatus({{ $buyer->id }})"
+                                            wire:loading.attr="disabled"
+                                            wire:target="toggleUserStatus({{ $buyer->id }}), deleteUser({{ $buyer->id }})"
+                                            class="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full bg-[#16382B] px-3 py-1.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#10291F] disabled:opacity-50 transition"
+                                        >
+                                            <span wire:loading.remove wire:target="toggleUserStatus({{ $buyer->id }})">Aktifkan Akun</span>
+                                            <span wire:loading.inline-flex wire:target="toggleUserStatus({{ $buyer->id }})" class="items-center gap-1">
+                                                <svg class="h-3 w-3 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+                                                <span>Memproses...</span>
+                                            </span>
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            wire:click="deleteUser({{ $buyer->id }})"
+                                            wire:confirm="Hapus permanen akun {{ $buyer->name }} beserta seluruh riwayat pesanan, keranjang, ulasan, dan wishlist-nya? Stok dari pesanan yang belum selesai akan otomatis dikembalikan. Tindakan ini tidak dapat dibatalkan."
+                                            wire:loading.attr="disabled"
+                                            wire:target="deleteUser({{ $buyer->id }}), toggleUserStatus({{ $buyer->id }})"
+                                            class="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-[#C0451B]/40 bg-white px-3 py-1.5 text-xs font-semibold text-[#C0451B] hover:bg-[#C0451B] hover:text-white disabled:opacity-50 transition"
+                                        >
+                                            <span wire:loading.remove wire:target="deleteUser({{ $buyer->id }})">Hapus Permanen</span>
+                                            <span wire:loading.inline-flex wire:target="deleteUser({{ $buyer->id }})" class="items-center gap-1">
+                                                <svg class="h-3 w-3 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+                                                <span>Menghapus...</span>
+                                            </span>
+                                        </button>
+                                    </div>
                                 @endif
                             </div>
                         </div>
@@ -310,19 +327,36 @@
                                                 </span>
                                             </button>
                                         @else
-                                            <button
-                                                type="button"
-                                                wire:click="toggleUserStatus({{ $buyer->id }})"
-                                                wire:loading.attr="disabled"
-                                                wire:target="toggleUserStatus({{ $buyer->id }})"
-                                                class="inline-flex items-center gap-1.5 rounded-full bg-[#16382B] px-3.5 py-2 text-xs font-semibold text-[#FAF7F2] hover:bg-[#10291F] disabled:opacity-50 transition"
-                                            >
-                                                <span wire:loading.remove wire:target="toggleUserStatus({{ $buyer->id }})">Aktifkan Akun</span>
-                                                <span wire:loading.inline-flex wire:target="toggleUserStatus({{ $buyer->id }})" class="items-center gap-1">
-                                                    <svg class="h-3 w-3 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
-                                                    <span>Memproses...</span>
-                                                </span>
-                                            </button>
+                                            <div class="inline-flex items-center justify-end gap-2">
+                                                <button
+                                                    type="button"
+                                                    wire:click="toggleUserStatus({{ $buyer->id }})"
+                                                    wire:loading.attr="disabled"
+                                                    wire:target="toggleUserStatus({{ $buyer->id }}), deleteUser({{ $buyer->id }})"
+                                                    class="inline-flex items-center gap-1.5 rounded-full bg-[#16382B] px-3.5 py-2 text-xs font-semibold text-[#FAF7F2] hover:bg-[#10291F] disabled:opacity-50 transition"
+                                                >
+                                                    <span wire:loading.remove wire:target="toggleUserStatus({{ $buyer->id }})">Aktifkan Akun</span>
+                                                    <span wire:loading.inline-flex wire:target="toggleUserStatus({{ $buyer->id }})" class="items-center gap-1">
+                                                        <svg class="h-3 w-3 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+                                                        <span>Memproses...</span>
+                                                    </span>
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    wire:click="deleteUser({{ $buyer->id }})"
+                                                    wire:confirm="Hapus permanen akun {{ $buyer->name }} beserta seluruh riwayat pesanan, keranjang, ulasan, dan wishlist-nya? Stok dari pesanan yang belum selesai akan otomatis dikembalikan. Tindakan ini tidak dapat dibatalkan."
+                                                    wire:loading.attr="disabled"
+                                                    wire:target="deleteUser({{ $buyer->id }}), toggleUserStatus({{ $buyer->id }})"
+                                                    class="inline-flex items-center gap-1.5 rounded-full border border-[#C0451B]/40 bg-white px-3.5 py-2 text-xs font-semibold text-[#C0451B] hover:bg-[#C0451B] hover:text-white disabled:opacity-50 transition"
+                                                >
+                                                    <span wire:loading.remove wire:target="deleteUser({{ $buyer->id }})">Hapus Permanen</span>
+                                                    <span wire:loading.inline-flex wire:target="deleteUser({{ $buyer->id }})" class="items-center gap-1">
+                                                        <svg class="h-3 w-3 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+                                                        <span>Menghapus...</span>
+                                                    </span>
+                                                </button>
+                                            </div>
                                         @endif
                                     </td>
                                 </tr>

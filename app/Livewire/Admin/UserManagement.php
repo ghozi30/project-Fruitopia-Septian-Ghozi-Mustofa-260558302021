@@ -2,12 +2,14 @@
 
 namespace App\Livewire\Admin;
 
+use App\Actions\User\DeleteBuyerAccount;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
@@ -104,6 +106,37 @@ class UserManagement extends Component
 
         $statusLabel = $newActiveState ? 'diaktifkan kembali' : 'dinonaktifkan';
         $message = "Akun pembeli {$targetUser->name} berhasil {$statusLabel}.";
+
+        $this->feedbackMessage = $message;
+        $this->feedbackType = 'success';
+
+        $this->dispatch('notify', message: $message, type: 'success');
+    }
+
+    /**
+     * Permanently delete an inactive buyer account and all of its activity records.
+     */
+    public function deleteUser(int $userId, DeleteBuyerAccount $deleteBuyerAccount): void
+    {
+        $this->resetErrorBag();
+        $this->feedbackMessage = null;
+
+        /** @var User $admin */
+        $admin = Auth::user();
+
+        try {
+            $deletedName = $deleteBuyerAccount->handle($admin, $userId);
+        } catch (ValidationException $exception) {
+            $message = (string) collect($exception->errors())->flatten()->first();
+            $this->addError('user', $message);
+            $this->feedbackMessage = $message;
+            $this->feedbackType = 'warning';
+            $this->dispatch('notify', message: $message, type: 'warning');
+
+            return;
+        }
+
+        $message = "Akun pembeli {$deletedName} beserta seluruh data aktivitasnya berhasil dihapus permanen.";
 
         $this->feedbackMessage = $message;
         $this->feedbackType = 'success';

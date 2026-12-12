@@ -1,4 +1,10 @@
-<div>
+<div
+    x-data
+    x-init="
+        window.dispatchEvent(new CustomEvent('navbar-wishlist-count', { detail: { count: Number($wire.wishlistCount || 0) } }));
+        $wire.$watch('wishlistCount', (val) => window.dispatchEvent(new CustomEvent('navbar-wishlist-count', { detail: { count: Number(val || 0) } })));
+    "
+>
     @auth
         @if (auth()->user()->isBuyer())
             <a

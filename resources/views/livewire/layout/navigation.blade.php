@@ -127,10 +127,13 @@ new class extends Component
                         $shortName = \Illuminate\Support\Str::of(auth()->user()->name)->trim()->before(' ')->value() ?: auth()->user()->name;
                         $initial = mb_strtoupper(mb_substr(trim(auth()->user()->name), 0, 1)) ?: 'U';
                         $initialCartCount = auth()->user()->isBuyer()
-                            ? (int) \App\Models\Cart::query()->where('user_id', auth()->id())->sum('quantity')
+                            ? \App\Support\BuyerSectionBadgeTracker::unreadCartCount((int) auth()->id())
                             : 0;
                         $initialOrdersCount = auth()->user()->isBuyer()
                             ? \App\Support\OrderStatusBadgeTracker::totalUnread((int) auth()->id())
+                            : 0;
+                        $initialWishlistCount = auth()->user()->isBuyer()
+                            ? \App\Support\BuyerSectionBadgeTracker::unreadWishlistCount((int) auth()->id())
                             : 0;
                     @endphp
 
@@ -139,13 +142,15 @@ new class extends Component
                         x-data="{
                             cartCount: {{ $initialCartCount }},
                             ordersCount: {{ $initialOrdersCount }},
+                            wishlistCount: {{ $initialWishlistCount }},
                             get totalNotice() {
-                                return Number(this.cartCount || 0) + Number(this.ordersCount || 0);
+                                return Number(this.cartCount || 0) + Number(this.ordersCount || 0) + Number(this.wishlistCount || 0);
                             }
                         }"
                         x-on:click.outside="userMenuOpen = false"
                         x-on:navbar-cart-count.window="cartCount = Number($event.detail?.count ?? 0)"
                         x-on:navbar-orders-count.window="ordersCount = Number($event.detail?.count ?? 0)"
+                        x-on:navbar-wishlist-count.window="wishlistCount = Number($event.detail?.count ?? 0)"
                     >
                         <button
                             type="button"
@@ -199,8 +204,8 @@ new class extends Component
 
                             <div class="py-1">
                                 @if (auth()->user()->isBuyer())
-                                    <livewire:storefront.navbar-wishlist-badge variant="dropdown" wire:key="nav-wishlist-dropdown" />
-                                    <livewire:storefront.navbar-cart-badge variant="dropdown" wire:key="nav-cart-dropdown" />
+                                    <livewire:storefront.navbar-wishlist-badge variant="dropdown" :initial-count="$initialWishlistCount" wire:key="nav-wishlist-dropdown" />
+                                    <livewire:storefront.navbar-cart-badge variant="dropdown" :initial-count="$initialCartCount" wire:key="nav-cart-dropdown" />
                                     <livewire:storefront.navbar-orders-badge variant="dropdown" :initial-count="$initialOrdersCount" wire:key="nav-orders-dropdown" />
 
                                     <div class="my-1 border-t border-[#E6DFD5]"></div>

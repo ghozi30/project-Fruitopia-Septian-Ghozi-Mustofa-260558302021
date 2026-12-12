@@ -2,9 +2,8 @@
 
 namespace App\Livewire\Storefront;
 
-use App\Models\Wishlist;
+use App\Support\BuyerSectionBadgeTracker;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -18,23 +17,27 @@ class NavbarWishlistBadge extends Component
     /**
      * Initialize the wishlist badge counter on mount.
      */
-    public function mount(string $variant = 'desktop'): void
+    public function mount(string $variant = 'desktop', ?int $initialCount = null): void
     {
         $this->variant = $variant;
+
+        if ($initialCount !== null) {
+            $this->wishlistCount = $initialCount;
+
+            return;
+        }
+
         $this->refreshCount();
     }
 
     /**
-     * Recalculate the total active favorite items in the authenticated buyer's wishlist.
+     * Recalculate the unseen active favorite items in the authenticated buyer's wishlist.
      */
     #[On('wishlist-updated')]
     public function refreshCount(): void
     {
         $this->wishlistCount = Auth::check() && Auth::user()->isBuyer()
-            ? Wishlist::query()
-                ->where('user_id', Auth::id())
-                ->whereHas('product', fn (Builder $query) => $query->active())
-                ->count()
+            ? BuyerSectionBadgeTracker::unreadWishlistCount((int) Auth::id())
             : 0;
     }
 

@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Storefront;
 
-use App\Models\Cart;
+use App\Support\BuyerSectionBadgeTracker;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
@@ -17,20 +17,27 @@ class NavbarCartBadge extends Component
     /**
      * Initialize the cart badge counter on mount.
      */
-    public function mount(string $variant = 'desktop'): void
+    public function mount(string $variant = 'desktop', ?int $initialCount = null): void
     {
         $this->variant = $variant;
+
+        if ($initialCount !== null) {
+            $this->cartCount = $initialCount;
+
+            return;
+        }
+
         $this->refreshCount();
     }
 
     /**
-     * Recalculate the total item quantity in the authenticated user's cart.
+     * Recalculate the unseen cart item quantity for the authenticated buyer.
      */
     #[On('cart-updated')]
     public function refreshCount(): void
     {
         $this->cartCount = Auth::check() && Auth::user()->isBuyer()
-            ? (int) Cart::query()->where('user_id', Auth::id())->sum('quantity')
+            ? BuyerSectionBadgeTracker::unreadCartCount((int) Auth::id())
             : 0;
     }
 

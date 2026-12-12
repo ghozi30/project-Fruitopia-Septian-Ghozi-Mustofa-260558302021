@@ -7,6 +7,7 @@ use App\Actions\Wishlist\ToggleWishlist;
 use App\Models\Product;
 use App\Models\User;
 use App\Models\Wishlist;
+use App\Support\BuyerSectionBadgeTracker;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
@@ -34,6 +35,17 @@ class WishlistPage extends Component
     }
 
     /**
+     * Mark current wishlist items as seen when the buyer opens the wishlist page.
+     */
+    public function mount(): void
+    {
+        if (Auth::check()) {
+            BuyerSectionBadgeTracker::markWishlistSeen((int) Auth::id());
+            $this->dispatch('wishlist-updated');
+        }
+    }
+
+    /**
      * Remove a product from the authenticated buyer's wishlist.
      */
     public function removeFromWishlist(int $productId): void
@@ -52,6 +64,7 @@ class WishlistPage extends Component
             $this->feedbackMessage = $message;
             $this->feedbackType = 'success';
 
+            BuyerSectionBadgeTracker::markWishlistSeen((int) Auth::id());
             $this->dispatch('wishlist-updated');
             $this->dispatch('notify', message: $message, type: 'success');
         }

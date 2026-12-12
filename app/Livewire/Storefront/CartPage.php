@@ -5,6 +5,7 @@ namespace App\Livewire\Storefront;
 use App\Actions\Order\CheckoutCodOrder;
 use App\Models\Cart;
 use App\Models\User;
+use App\Support\BuyerSectionBadgeTracker;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
@@ -43,6 +44,11 @@ class CartPage extends Component
 
         $this->shipping_phone = $user?->phone ?? '';
         $this->shipping_address = $user?->address ?? '';
+
+        if ($user !== null) {
+            BuyerSectionBadgeTracker::markCartSeen($user->id);
+            $this->dispatch('cart-updated');
+        }
     }
 
     /**
@@ -73,6 +79,7 @@ class CartPage extends Component
 
         $cartItem->increment('quantity');
 
+        BuyerSectionBadgeTracker::markCartSeen((int) Auth::id());
         $this->dispatch('cart-updated');
     }
 
@@ -89,6 +96,7 @@ class CartPage extends Component
         if ($cartItem->quantity > 1) {
             $cartItem->decrement('quantity');
 
+            BuyerSectionBadgeTracker::markCartSeen((int) Auth::id());
             $this->dispatch('cart-updated');
         }
     }
@@ -131,6 +139,7 @@ class CartPage extends Component
 
         $cartItem->update(['quantity' => $quantity]);
 
+        BuyerSectionBadgeTracker::markCartSeen((int) Auth::id());
         $this->dispatch('cart-updated');
     }
 
@@ -146,6 +155,7 @@ class CartPage extends Component
 
         $cartItem->delete();
 
+        BuyerSectionBadgeTracker::markCartSeen((int) Auth::id());
         $this->feedbackMessage = "{$productName} dihapus dari keranjang.";
         $this->feedbackType = 'success';
 
